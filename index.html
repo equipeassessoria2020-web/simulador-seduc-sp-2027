@@ -1,0 +1,1735 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulador SEDUC-SP 2027 | Simulado Estilo FGV</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          animation: {
+            'fade-in': 'fadeIn 0.25s ease-out',
+            'slide-up': 'slideUp 0.3s ease-out',
+          },
+          keyframes: {
+            fadeIn: {
+              '0%': { opacity: '0' },
+              '100%': { opacity: '1' },
+            },
+            slideUp: {
+              '0%': { opacity: '0', transform: 'translateY(10px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #f8fafc;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .btn-press:active {
+      transform: scale(0.98);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-4 right-4 left-4 sm:left-auto sm:w-96 z-50 pointer-events-none flex flex-col gap-2"></div>
+
+  <!-- Modal de Confirmação para Zerar Estatísticas -->
+  <div id="confirm-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-slate-200 animate-slide-up">
+      <h3 class="font-display font-bold text-lg text-slate-900 mb-2">Zerar Estatísticas?</h3>
+      <p class="text-sm text-slate-600 mb-6 leading-relaxed">
+        Isso apagará seu histórico atual de acertos e erros neste dispositivo. Deseja continuar?
+      </p>
+      <div class="flex gap-3 justify-end">
+        <button id="confirm-cancel-btn" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 transition">
+          Cancelar
+        </button>
+        <button id="confirm-ok-btn" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-rose-600 hover:bg-rose-700 transition shadow-sm">
+          Sim, Zerar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Venda (Kiwify) + Login e Senha VIP -->
+  <div id="paywall-modal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-md z-50 hidden items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-200 my-auto relative animate-slide-up">
+      <button onclick="fecharModalPaywall()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center font-bold transition" aria-label="Fechar modal">
+        ✕
+      </button>
+
+      <div class="text-center mb-6">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold uppercase tracking-wider mb-3">
+          👑 Simulador SEDUC-SP 2027 • Acesso VIP
+        </span>
+        <h3 id="paywall-title" class="font-display font-extrabold text-2xl text-slate-900">
+          Desbloqueie Todos os Simuladores!
+        </h3>
+        <p id="paywall-subtitle" class="text-sm text-slate-600 mt-1.5">
+          Você já concluiu os <strong>4 simulados modelo fáceis gratuitos</strong>. Escolha seu plano na Kiwify ou entre com sua senha VIP.
+        </p>
+      </div>
+
+      <!-- Planos Kiwify -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-6">
+        <div class="relative rounded-2xl border-2 border-indigo-600 bg-indigo-50/40 p-4 flex flex-col justify-between">
+          <span class="absolute -top-3 left-4 bg-indigo-600 text-white text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full">
+            Até a Prova • Mais Vendido
+          </span>
+          <div>
+            <h4 class="font-display font-bold text-base text-slate-900 mt-1">Acesso até 25/04/2027</h4>
+            <p class="text-xs text-slate-500 mt-0.5">Simulados ilimitados + PDFs VIP</p>
+            <div class="my-3">
+              <span class="font-display font-extrabold text-2xl text-indigo-700">R$ 47,00</span>
+              <span class="text-xs text-slate-600 font-medium block">pagamento único via Kiwify</span>
+            </div>
+          </div>
+          <a id="link-kiwify-47" href="https://pay.kiwify.com.br/SEU_LINK_AQUI_47" target="_blank" rel="noopener noreferrer"
+            class="w-full py-2.5 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs sm:text-sm text-center shadow-sm transition block">
+            Comprar R$ 47,00 →
+          </a>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 flex flex-col justify-between">
+          <div>
+            <h4 class="font-display font-bold text-base text-slate-900 mt-1">Plano Mensal</h4>
+            <p class="text-xs text-slate-500 mt-0.5">Renovação mensal flexível</p>
+            <div class="my-3">
+              <span class="font-display font-extrabold text-2xl text-slate-800">R$ 19,90</span>
+              <span class="text-xs text-slate-600 font-medium block">por mês via Kiwify</span>
+            </div>
+          </div>
+          <a id="link-kiwify-mensal" href="https://pay.kiwify.com.br/SEU_LINK_AQUI_19_90" target="_blank" rel="noopener noreferrer"
+            class="w-full py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-bold text-xs sm:text-sm text-center shadow-sm transition block">
+            Assinar R$ 19,90/mês →
+          </a>
+        </div>
+      </div>
+
+      <!-- Login e Senha VIP -->
+      <div class="bg-slate-100 rounded-2xl p-4 sm:p-5 border border-slate-200">
+        <h4 class="font-display font-bold text-sm text-slate-900 mb-1 flex items-center gap-1.5">
+          <span>🔑</span> Já comprou? Digite seu Login e Senha VIP:
+        </h4>
+        <p class="text-xs text-slate-500 mb-3">Use o login e a senha fornecidos após a confirmação do pagamento.</p>
+        <form onsubmit="validarAcessoVIP(event)" class="space-y-2.5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <input type="text" id="vip-login-input" required placeholder="Seu Login ou E-mail"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <input type="password" id="vip-pass-input" required placeholder="Senha de Acesso"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-display font-bold text-sm transition shadow-sm">
+            Entrar e Liberar Acesso Completo
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cabeçalho -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 py-3.5">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div class="flex items-center gap-3 cursor-pointer" onclick="voltarAoMenu()">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-blue-700 flex items-center justify-center text-white font-display font-extrabold text-lg shadow-md">
+            SP
+          </div>
+          <div>
+            <h1 class="font-display font-extrabold text-lg sm:text-xl text-slate-900 tracking-tight leading-none">
+              Simulador SEDUC-SP 2027
+            </h1>
+            <div class="flex flex-wrap items-center gap-1.5 mt-1">
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold uppercase tracking-wider bg-red-50 text-red-700 border border-red-200">
+                🎯 Simulado Estilo FGV
+              </span>
+              <button id="account-status-badge" onclick="abrirModalPaywall(false)" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold bg-amber-100 text-amber-800 border border-amber-300 hover:bg-amber-200 transition">
+                🎁 Teste Grátis: 4/4 restantes
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between sm:justify-end gap-2 sm:gap-3">
+          <div class="flex items-center gap-2 sm:gap-3 bg-slate-50 p-2 rounded-xl border border-slate-200/80">
+            <div class="flex items-center gap-3 px-1">
+              <div class="text-center">
+                <span class="block text-[10px] font-semibold uppercase text-slate-400">Acertos</span>
+                <span id="stat-hits" class="font-display font-bold text-sm sm:text-base text-emerald-600">0</span>
+              </div>
+              <div class="h-6 w-px bg-slate-200"></div>
+              <div class="text-center">
+                <span class="block text-[10px] font-semibold uppercase text-slate-400">Erros</span>
+                <span id="stat-misses" class="font-display font-bold text-sm sm:text-base text-rose-600">0</span>
+              </div>
+              <div class="h-6 w-px bg-slate-200"></div>
+              <div class="text-center">
+                <span class="block text-[10px] font-semibold uppercase text-slate-400">Aproveit.</span>
+                <span id="stat-rate" class="font-display font-bold text-sm sm:text-base text-indigo-600">0%</span>
+              </div>
+            </div>
+            <button onclick="solicitarResetPlacar()" title="Zerar estatísticas" class="p-2 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition" aria-label="Zerar estatísticas">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+              </svg>
+            </button>
+          </div>
+
+          <button id="btn-header-vip" onclick="abrirModalPaywall(false)" class="px-3 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs shadow-sm transition shrink-0">
+            🔑 Login VIP
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Conteúdo Principal -->
+  <main class="flex-grow max-w-5xl w-full mx-auto px-4 py-5 sm:py-7">
+
+    <!-- Banner Cronômetro Regressivo (Prova: 25/04/2027) -->
+    <div onclick="abrirPainelCronometro()" class="mb-6 bg-gradient-to-r from-slate-800 via-slate-800 to-slate-700 hover:from-slate-800 hover:to-slate-600 text-white rounded-2xl p-4 sm:px-6 sm:py-4 shadow-md cursor-pointer transition-all duration-200 border border-slate-700 flex items-center justify-between group">
+      <div class="flex items-center gap-3.5">
+        <div class="w-11 h-11 rounded-xl bg-slate-700/80 border border-slate-600 flex items-center justify-center text-2xl shadow-inner group-hover:scale-105 transition-transform">
+          ⏳
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-300">Contagem Regressiva Oficial</span>
+            <span class="text-[10px] bg-slate-600/80 text-slate-200 px-2 py-0.5 rounded-full">Ver detalhes ✎</span>
+          </div>
+          <p class="font-display font-bold text-base sm:text-lg text-white mt-0.5">
+            Faltam <span id="banner-days-count" class="text-amber-400 text-xl sm:text-2xl font-extrabold">--</span> dias para a Prova
+          </p>
+        </div>
+      </div>
+      <div class="hidden sm:flex flex-col items-end text-right">
+        <span class="text-xs text-slate-300">Dia da Prova</span>
+        <span id="banner-target-date" class="font-semibold text-sm text-white">25/04/2027</span>
+      </div>
+    </div>
+
+    <!-- VIEW 1: MENU INTERATIVO -->
+    <section id="view-menu" class="animate-fade-in">
+      <div class="mb-4">
+        <h2 class="font-display font-bold text-lg sm:text-xl text-slate-900">Escolha o Tema do Simulado</h2>
+        <p class="text-xs sm:text-sm text-slate-500">Currículo Paulista, Simulado Geral, Gramática FGV, Mapas Mentais e Atualizações em PDF</p>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4" id="menu-grid"></div>
+    </section>
+
+    <!-- VIEW 2: QUESTÃO / SIMULADO -->
+    <section id="view-question" class="hidden animate-slide-up">
+      <div class="flex items-center justify-between mb-4">
+        <button onclick="voltarAoMenu()" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 hover:text-slate-900 bg-white hover:bg-slate-100 border border-slate-200 px-3.5 py-2 rounded-xl transition shadow-sm">
+          <span>←</span> Voltar ao Menu
+        </button>
+        <span id="question-topic-badge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold text-white shadow-sm"></span>
+      </div>
+
+      <div id="question-loading" class="bg-white rounded-2xl p-8 sm:p-12 border border-slate-200 shadow-sm text-center">
+        <div class="inline-block w-12 h-12 border-4 border-indigo-100 border-t-indigo-600 rounded-full animate-spin mb-4"></div>
+        <h3 class="font-display font-bold text-lg text-slate-900 mb-1">Carregando Simulado Estilo FGV...</h3>
+        <p class="text-sm text-slate-500 max-w-md mx-auto">Preparando questão para o concurso público da SEDUC-SP 2027.</p>
+      </div>
+
+      <div id="question-card" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="p-5 sm:p-7 border-b border-slate-100">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Simulado Estilo FGV • SEDUC-SP 2027</span>
+            <span id="free-trial-tag" class="hidden text-[11px] font-bold bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full">
+              🎁 Simulado Modelo Fácil (Gratuito)
+            </span>
+          </div>
+          <div id="question-stem" class="text-slate-800 text-sm sm:text-base leading-relaxed space-y-3"></div>
+        </div>
+
+        <div class="p-5 sm:p-7 bg-slate-50/50 space-y-3" id="alternatives-container"></div>
+
+        <div id="confirm-answer-bar" class="p-5 sm:px-7 bg-white border-t border-slate-100 flex justify-end">
+          <button id="btn-submit-answer" onclick="confirmarResposta()" disabled class="w-full sm:w-auto px-6 py-3.5 rounded-xl font-display font-bold text-sm sm:text-base text-white bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-300 disabled:cursor-not-allowed transition shadow-sm">
+            Confirmar Resposta
+          </button>
+        </div>
+
+        <div id="feedback-section" class="hidden border-t border-slate-200 p-5 sm:p-7 bg-white animate-fade-in">
+          <div id="result-banner" class="p-4 rounded-xl mb-5 flex items-center gap-3"></div>
+
+          <div class="bg-slate-50 rounded-xl p-5 border border-slate-200/80 mb-6">
+            <h4 class="font-display font-bold text-base text-slate-900 mb-3 flex items-center gap-2">
+              <span>📚</span> Gabarito Comentado
+            </h4>
+            <div id="explanation-text" class="text-sm text-slate-700 leading-relaxed space-y-2.5"></div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-3 justify-between">
+            <button onclick="voltarAoMenu()" class="px-5 py-3.5 rounded-xl font-semibold text-sm text-slate-700 bg-slate-100 hover:bg-slate-200 transition text-center">
+              Voltar ao Menu Principal
+            </button>
+            <button onclick="gerarProximaQuestaoMesmoTema()" class="px-6 py-3.5 rounded-xl font-display font-bold text-sm text-white bg-indigo-600 hover:bg-indigo-700 transition shadow-md flex items-center justify-center gap-2">
+              <span>Próxima Questão deste Tema</span>
+              <span>→</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: MAPA MENTAL MASTER -->
+    <section id="view-mindmap" class="hidden animate-slide-up">
+      <div class="flex items-center justify-between mb-4">
+        <button onclick="voltarAoMenu()" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 hover:text-slate-900 bg-white hover:bg-slate-100 border border-slate-200 px-3.5 py-2 rounded-xl transition shadow-sm">
+          <span>←</span> Voltar ao Menu
+        </button>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold text-white bg-indigo-600 shadow-sm">
+          🗺️ Mapa Mental do Concurso
+        </span>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7">
+        <div class="mb-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider text-indigo-700 bg-indigo-50 px-2.5 py-0.5 rounded-full mb-1">
+              Material Master • Padrão Banca FGV
+            </span>
+            <h2 class="font-display font-bold text-xl text-slate-900">Mapas Mentais Estratégicos Aprofundados</h2>
+            <p class="text-sm text-slate-500">Mapinhas visuais ramificados, artigos-chave, esquemas de memorização e alertas de pegadinhas.</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2 mb-6 border-b border-slate-100 pb-4" id="mindmap-tabs">
+          <button onclick="selecionarAbaMapa('curriculo')" data-tab="curriculo" class="mindmap-tab px-4 py-2 rounded-xl text-sm font-bold transition bg-indigo-600 text-white">🏛️ Currículo Paulista</button>
+          <button onclick="selecionarAbaMapa('ldb')" data-tab="ldb" class="mindmap-tab px-4 py-2 rounded-xl text-sm font-bold transition bg-slate-100 text-slate-600 hover:bg-slate-200">📗 LDB (9.394/96)</button>
+          <button onclick="selecionarAbaMapa('eca')" data-tab="eca" class="mindmap-tab px-4 py-2 rounded-xl text-sm font-bold transition bg-slate-100 text-slate-600 hover:bg-slate-200">📙 ECA (8.069/90)</button>
+          <button onclick="selecionarAbaMapa('especial')" data-tab="especial" class="mindmap-tab px-4 py-2 rounded-xl text-sm font-bold transition bg-slate-100 text-slate-600 hover:bg-slate-200">♿ Educação Especial</button>
+          <button onclick="selecionarAbaMapa('gramatica')" data-tab="gramatica" class="mindmap-tab px-4 py-2 rounded-xl text-sm font-bold transition bg-slate-100 text-slate-600 hover:bg-slate-200">🔤 Gramática FGV</button>
+        </div>
+
+        <div id="mindmap-content" class="animate-fade-in"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: CRONÔMETRO REGRESSIVO -->
+    <section id="view-countdown" class="hidden animate-slide-up">
+      <div class="flex items-center justify-between mb-4">
+        <button onclick="voltarAoMenu()" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 hover:text-slate-900 bg-white hover:bg-slate-100 border border-slate-200 px-3.5 py-2 rounded-xl transition shadow-sm">
+          <span>←</span> Voltar ao Menu
+        </button>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold text-white bg-slate-600 shadow-sm">
+          ⏳ Cronômetro da Prova
+        </span>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-8">
+        <div class="text-center max-w-xl mx-auto mb-8">
+          <span class="inline-block text-4xl mb-3">⏳</span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 mb-2">Contagem Regressiva SEDUC-SP 2027</h2>
+          <p class="text-sm text-slate-500">Prova prevista para <strong>25 de Abril de 2027</strong>. Acompanhe o tempo restante e organize sua rotina diária.</p>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3 sm:gap-5 max-w-2xl mx-auto mb-8">
+          <div class="bg-slate-800 text-white rounded-2xl p-4 sm:p-6 text-center shadow-md">
+            <span id="detail-months" class="block font-display font-extrabold text-3xl sm:text-4xl text-amber-400">--</span>
+            <span class="text-xs sm:text-sm font-medium text-slate-300 uppercase tracking-wider mt-1 block">Meses</span>
+          </div>
+          <div class="bg-slate-800 text-white rounded-2xl p-4 sm:p-6 text-center shadow-md">
+            <span id="detail-weeks" class="block font-display font-extrabold text-3xl sm:text-4xl text-sky-400">--</span>
+            <span class="text-xs sm:text-sm font-medium text-slate-300 uppercase tracking-wider mt-1 block">Semanas</span>
+          </div>
+          <div class="bg-slate-800 text-white rounded-2xl p-4 sm:p-6 text-center shadow-md">
+            <span id="detail-days" class="block font-display font-extrabold text-3xl sm:text-4xl text-emerald-400">--</span>
+            <span class="text-xs sm:text-sm font-medium text-slate-300 uppercase tracking-wider mt-1 block">Dias Totais</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-3xl mx-auto mb-8">
+          <div class="bg-indigo-50 border border-indigo-100 rounded-2xl p-5">
+            <h3 class="font-display font-bold text-indigo-950 text-base mb-1 flex items-center gap-2">
+              <span>🎯</span> Meta Diária de Questões
+            </h3>
+            <p class="text-sm text-indigo-900/80 leading-relaxed">
+              Resolvendo <strong>10 questões por dia</strong>, você chegará em 25/04/2027 com <strong id="projected-questions" class="text-indigo-700">---</strong> questões resolvidas!
+            </p>
+          </div>
+          <div class="bg-amber-50 border border-amber-100 rounded-2xl p-5">
+            <h3 class="font-display font-bold text-amber-950 text-base mb-1 flex items-center gap-2">
+              <span>💡</span> Foco na Banca FGV
+            </h3>
+            <p class="text-sm text-amber-900/80 leading-relaxed italic">
+              "Treinar diariamente o estilo da FGV reduz erros em gramática, legislação e pegadinhas de prova."
+            </p>
+          </div>
+        </div>
+
+        <div class="max-w-md mx-auto bg-slate-50 border border-slate-200 rounded-2xl p-5">
+          <label for="exam-date-input" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">
+            Ajustar Data da Prova (Se Necessário)
+          </label>
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <input type="date" id="exam-date-input" class="flex-grow px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-900 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <button onclick="salvarNovaDataProva()" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-bold text-sm transition shadow-sm">
+              Salvar Data
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 5: ATUALIZAÇÕES & PDFs EXCLUSIVOS -->
+    <section id="view-updates" class="hidden animate-slide-up">
+      <div class="flex items-center justify-between mb-4">
+        <button onclick="voltarAoMenu()" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 hover:text-slate-900 bg-white hover:bg-slate-100 border border-slate-200 px-3.5 py-2 rounded-xl transition shadow-sm">
+          <span>←</span> Voltar ao Menu
+        </button>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold text-white bg-sky-600 shadow-sm">
+          📥 Atualizações & PDFs
+        </span>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-5 mb-6 border-b border-slate-100">
+          <div>
+            <span class="inline-flex items-center gap-1 text-[11px] font-extrabold uppercase tracking-wider text-sky-700 bg-sky-50 px-2.5 py-0.5 rounded-full mb-1">
+              🔔 Central de Materiais Complementares
+            </span>
+            <h2 class="font-display font-extrabold text-xl sm:text-2xl text-slate-900">Atualizações & Apostilas em PDF</h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Novos simulados comentados, resumos do edital e listas extras enviadas periodicamente.</p>
+          </div>
+          <div id="updates-vip-status" class="shrink-0"></div>
+        </div>
+
+        <div id="updates-list" class="space-y-4"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Rodapé -->
+  <footer class="bg-white border-t border-slate-200 mt-10 py-5">
+    <div class="max-w-5xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <p class="font-semibold text-slate-700">Simulador SEDUC-SP 2027 • Simulado Estilo FGV</p>
+      <p>Concurso Público de Professor • Estado de São Paulo</p>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // CONFIGURAÇÃO DE VENDA (KIWIFY), SENHAS VIP E DATA DA PROVA (25/04/2027)
+    // =========================================================================
+    const APP_CONFIG = {
+      TARGET_DATE: '2027-04-25', // Dia da prova: 25 de Abril de 2027
+      FREE_TRIAL_LIMIT: 4,      // Isca gratuita: 4 simulados modelo fáceis
+      VALID_PASSWORDS: [        // Senhas que você enviará aos compradores
+        'SEDUC2027',
+        'PROFESSORSP',
+        'APROVADO2027',
+        'VIPFGV2027'
+      ],
+      KIWIFY_LINK_47: 'https://pay.kiwify.com.br/SEU_LINK_AQUI_47',
+      KIWIFY_LINK_19_90: 'https://pay.kiwify.com.br/SEU_LINK_AQUI_19_90'
+    };
+
+    // =========================================================================
+    // LISTA DE ATUALIZAÇÕES E PDFs (COLE SEUS NOVOS LINKS DE PDF AQUI!)
+    // =========================================================================
+    const PDF_UPDATES = [
+      {
+        id: 'pdf-01',
+        date: 'Atualização #01',
+        tag: 'NOVO • Edital & Legislação',
+        title: 'Apostila Master: Resumo Esquematizado LDB + ECA + Currículo Paulista',
+        description: 'Material completo em PDF com os artigos mais cobrados pela banca FGV e quadros comparativos para revisão rápida.',
+        pdfUrl: 'https://drive.google.com/SEU_LINK_DO_PDF_01_AQUI',
+        vipOnly: false
+      },
+      {
+        id: 'pdf-02',
+        date: 'Atualização #02',
+        tag: 'VIP • Simulado FGV',
+        title: 'Caderno de 50 Questões Comentadas de Gramática Padrão FGV (2027)',
+        description: 'Coletânea comentada alternativa por alternativa sobre crase, regência, concordância, pontuação e reescrita de frases.',
+        pdfUrl: 'https://drive.google.com/SEU_LINK_DO_PDF_02_AQUI',
+        vipOnly: true
+      },
+      {
+        id: 'pdf-03',
+        date: 'Atualização #03',
+        tag: 'VIP • Educação Especial',
+        title: 'Guia Definitivo AEE e Lei Brasileira de Inclusão (Lei 13.146/15)',
+        description: 'Tabela de bolso com todas as definições da LBI, regras do Atendimento Educacional Especializado e pegadinhas de prova.',
+        pdfUrl: 'https://drive.google.com/SEU_LINK_DO_PDF_03_AQUI',
+        vipOnly: true
+      }
+    ];
+
+    // =========================================================================
+    // MENU INTERATIVO
+    // =========================================================================
+    const MENU_ITEMS = [
+      {
+        id: 'curriculo_paulista',
+        title: 'Currículo Paulista',
+        subtitle: 'Simulado Estilo FGV',
+        icon: '🏛️',
+        bgClass: 'bg-teal-600 hover:bg-teal-700',
+        badgeClass: 'bg-teal-600',
+        type: 'question'
+      },
+      {
+        id: 'pcn',
+        title: 'PCN',
+        subtitle: 'Simulado Estilo FGV',
+        icon: '📘',
+        bgClass: 'bg-blue-600 hover:bg-blue-700',
+        badgeClass: 'bg-blue-600',
+        type: 'question'
+      },
+      {
+        id: 'ldb',
+        title: 'LDB',
+        subtitle: 'Simulado Estilo FGV',
+        icon: '📗',
+        bgClass: 'bg-emerald-600 hover:bg-emerald-700',
+        badgeClass: 'bg-emerald-600',
+        type: 'question'
+      },
+      {
+        id: 'eca',
+        title: 'ECA',
+        subtitle: 'Simulado Estilo FGV',
+        icon: '📙',
+        bgClass: 'bg-orange-600 hover:bg-orange-700',
+        badgeClass: 'bg-orange-600',
+        type: 'question'
+      },
+      {
+        id: 'especial',
+        title: 'Educação Especial',
+        subtitle: 'Simulado Estilo FGV',
+        icon: '♿',
+        bgClass: 'bg-purple-600 hover:bg-purple-700',
+        badgeClass: 'bg-purple-600',
+        type: 'question'
+      },
+      {
+        id: 'simulado_geral',
+        title: 'Simulado Geral a Todas as Disciplinas',
+        subtitle: 'Simulado Estilo FGV',
+        icon: '🎯',
+        bgClass: 'bg-pink-600 hover:bg-pink-700',
+        badgeClass: 'bg-pink-600',
+        type: 'question'
+      },
+      {
+        id: 'pegadinhas_fgv',
+        title: 'Pegadinhas da Banca FGV',
+        subtitle: 'Simulado Estilo FGV',
+        icon: '⚠️',
+        bgClass: 'bg-red-600 hover:bg-red-700',
+        badgeClass: 'bg-red-600',
+        type: 'question'
+      },
+      {
+        id: 'pegadinhas_pt',
+        title: 'Pegadinhas de Língua Portuguesa',
+        subtitle: 'Simulado Estilo FGV • Gramática',
+        icon: '🔤',
+        bgClass: 'bg-amber-600 hover:bg-amber-700',
+        badgeClass: 'bg-amber-600',
+        type: 'question'
+      },
+      {
+        id: 'portugues_fgv',
+        title: 'Língua Portuguesa Modelo FGV',
+        subtitle: 'Simulado Estilo FGV • Gramática',
+        icon: '📝',
+        bgClass: 'bg-cyan-600 hover:bg-cyan-700',
+        badgeClass: 'bg-cyan-600',
+        type: 'question'
+      },
+      {
+        id: 'mapa_mental',
+        title: 'Mapa Mental do Concurso',
+        subtitle: 'Resumos Master + Mapinhas Visuais',
+        icon: '🗺️',
+        bgClass: 'bg-indigo-600 hover:bg-indigo-700',
+        badgeClass: 'bg-indigo-600',
+        type: 'mindmap'
+      },
+      {
+        id: 'cronometro',
+        title: 'Dias que Faltam para a Prova',
+        subtitle: 'Contagem até 25/04/2027',
+        icon: '⏳',
+        bgClass: 'bg-slate-600 hover:bg-slate-700',
+        badgeClass: 'bg-slate-600',
+        type: 'countdown'
+      },
+      {
+        id: 'atualizacoes_pdf',
+        title: 'Atualizações & PDFs',
+        subtitle: 'Apostilas e Links Novos',
+        icon: '📥',
+        bgClass: 'bg-sky-600 hover:bg-sky-700',
+        badgeClass: 'bg-sky-600',
+        type: 'updates'
+      }
+    ];
+
+    // =========================================================================
+    // ISCA GRATUITA: 4 SIMULADOS MODELO FÁCEIS (COMBINANDO COM CADA TEMA)
+    // =========================================================================
+    const EASY_TRIAL_QUESTIONS = {
+      curriculo_paulista: {
+        enunciado: "No Currículo Paulista, a proposta de Educação Integral visa:",
+        alternativas: [
+          "A) Desenvolver o estudante em suas dimensões intelectual, física, socioemocional e cultural.",
+          "B) Substituir todas as disciplinas por aulas de educação física.",
+          "C) Aplicar provas apenas no final do ensino médio.",
+          "D) Restringir o ensino aos alunos do 1º ano do ensino fundamental.",
+          "E) Excluir o Projeto de Vida das escolas estaduais."
+        ],
+        correta: 0,
+        comentario: "Gabarito: Letra A. O Currículo Paulista busca a formação integral do estudante, articulando conhecimentos, habilidades e atitudes."
+      },
+      pcn: {
+        enunciado: "Nos Parâmetros Curriculares Nacionais (PCNs), os temas transversais têm como função:",
+        alternativas: [
+          "A) Integrar questões sociais relevantes às diferentes áreas do conhecimento.",
+          "B) Substituir a gramática e a matemática no ensino fundamental.",
+          "C) Servir apenas para provas de recuperação final.",
+          "D) Aplicar-se somente ao ensino superior.",
+          "E) Criar uma carga horária extra obrigatória aos sábados."
+        ],
+        correta: 0,
+        comentario: "Gabarito: Letra A. Os temas transversais atravessam as áreas curriculares de forma contextualizada."
+      },
+      ldb: {
+        enunciado: "De acordo com a LDB (Lei nº 9.394/1996), a educação básica obrigatória e gratuita vai:",
+        alternativas: [
+          "A) Dos 0 aos 3 anos de idade.",
+          "B) Dos 4 aos 17 anos de idade.",
+          "C) Dos 6 aos 12 anos de idade.",
+          "D) Dos 10 aos 18 anos de idade.",
+          "E) Dos 5 aos 14 anos de idade."
+        ],
+        correta: 1,
+        comentario: "Gabarito: Letra B. A LDB estabelece a educação básica obrigatória e gratuita dos 4 aos 17 anos de idade."
+      },
+      eca: {
+        enunciado: "Segundo o Art. 53 do ECA (Lei nº 8.069/1990), é direito do estudante:",
+        alternativas: [
+          "A) Não ter acesso a critérios claros de avaliação.",
+          "B) Ser respeitado por seus educadores e contestar critérios avaliativos.",
+          "C) Pagar taxa escolar na rede pública estadual.",
+          "D) Ser impedido de participar de grêmio estudantil.",
+          "E) Ter matrícula negada sem justificativa legal."
+        ],
+        correta: 1,
+        comentario: "Gabarito: Letra B. O ECA assegura o respeito pelos educadores e o direito de contestar critérios avaliativos."
+      },
+      especial: {
+        enunciado: "Na educação inclusiva, o Atendimento Educacional Especializado (AEE):",
+        alternativas: [
+          "A) Complementa ou suplementa a formação do aluno, sem substituir a sala comum.",
+          "B) Substitui obrigatoriamente a matrícula na escola regular.",
+          "C) É cobrado à parte na matrícula da rede pública.",
+          "D) Atende apenas alunos com deficiência motora.",
+          "E) Dispensa adaptações pedagógicas na turma regular."
+        ],
+        correta: 0,
+        comentario: "Gabarito: Letra A. O AEE complementa ou suplementa a formação do estudante e não substitui a classe comum."
+      },
+      simulado_geral: {
+        enunciado: "Na rotina escolar, o planejamento docente alinhado às diretrizes educacionais deve:",
+        alternativas: [
+          "A) Articular objetivos de aprendizagem, acompanhamento contínuo e inclusão.",
+          "B) Ignorar o desempenho dos alunos durante o bimestre.",
+          "C) Avaliar apenas por meio de uma única prova ao final do ano.",
+          "D) Separar os alunos por nota logo no início do semestre.",
+          "E) Desconsiderar a participação da equipe escolar."
+        ],
+        correta: 0,
+        comentario: "Gabarito: Letra A. O planejamento eficaz integra aprendizagem contínua, inclusão e trabalho coletivo."
+      },
+      pegadinhas_fgv: {
+        enunciado: "Atenção à pegadinha clássica: na LDB (Lei nº 9.394/1996), a creche (0 a 3 anos) é:",
+        alternativas: [
+          "A) Parte da educação infantil, mas não é etapa obrigatória como a pré-escola.",
+          "B) Etapa obrigatória a partir de 1 ano de idade.",
+          "C) Obrigatória apenas para quem mora na capital.",
+          "D) Parte do ensino fundamental I.",
+          "E) Dispensada da organização curricular."
+        ],
+        correta: 0,
+        comentario: "Gabarito: Letra A. A educação infantil inclui creche e pré-escola, mas a obrigatoriedade vai dos 4 aos 17 anos."
+      },
+      pegadinhas_pt: {
+        enunciado: "Na gramática, em 'A professora entregou o relatório à coordenadora', ocorre crase porque:",
+        alternativas: [
+          "A) Há fusão da preposição 'a' com o artigo definido feminino 'a' antes de 'coordenadora'.",
+          "B) 'Coordenadora' é substantivo masculino.",
+          "C) Toda palavra feminina recebe crase independentemente da regência.",
+          "D) 'Relatório' exige crase no singular.",
+          "E) A crase é facultativa antes de nomes femininos comuns."
+        ],
+        correta: 0,
+        comentario: "Gabarito: Letra A. Ocorre a junção da preposição 'a' com o artigo feminino 'a' diante de 'coordenadora'."
+      },
+      portugues_fgv: {
+        enunciado: "Assinale a alternativa em que a concordância verbal está correta segundo a gramática normativa:",
+        alternativas: [
+          "A) Existem várias regras gramaticais cobradas nas provas da FGV.",
+          "B) Fazem três meses que começou o ano letivo.",
+          "C) Haviam muitos candidatos na sala.",
+          "D) Falta dois dias para a entrega das notas.",
+          "E) Sobrou poucas questões no simulado."
+        ],
+        correta: 0,
+        comentario: "Gabarito: Letra A. 'Existem' concorda no plural com 'várias regras gramaticais'. 'Fazer' (tempo) e 'haver' (existir) ficam no singular."
+      }
+    };
+
+    // =========================================================================
+    // BANCO COMPLETO DE QUESTÕES (VIP / PADRÃO FGV)
+    // =========================================================================
+    const QUESTION_BANK = {
+      curriculo_paulista: [
+        {
+          enunciado: "Durante o ATPC, a equipe docente de uma escola estadual de São Paulo analisou como o Currículo Paulista orienta o trabalho com as competências gerais e socioemocionais. De acordo com esse documento, é correto afirmar que:",
+          alternativas: [
+            "A) As competências socioemocionais substituem os conteúdos específicos das áreas do conhecimento.",
+            "B) O desenvolvimento socioemocional integra-se às práticas pedagógicas e ao Projeto de Vida do estudante para apoiar sua formação integral.",
+            "C) A avaliação no Currículo Paulista deve ser exclusivamente somativa ao final do ano letivo.",
+            "D) O Currículo Paulista dispensa a articulação com a Base Nacional Comum Curricular (BNCC).",
+            "E) As competências gerais aplicam-se apenas aos professores, não aos estudantes."
+          ],
+          correta: 1,
+          comentario: "Gabarito: Letra B. O Currículo Paulista alinha-se à BNCC e integra conhecimentos, habilidades, atitudes e valores (incluindo dimensões socioemocionais e Projeto de Vida) ao longo de toda a formação."
+        }
+      ],
+      pcn: [
+        {
+          enunciado: "Sobre os Temas Transversais nos Parâmetros Curriculares Nacionais (PCNs), assinale a alternativa correta:",
+          alternativas: [
+            "A) Devem ser criados como disciplinas obrigatórias separadas na grade curricular.",
+            "B) Devem perpassar as diferentes áreas do conhecimento de forma contextualizada e contínua.",
+            "C) Aplicam-se apenas ao Ensino Médio técnico.",
+            "D) Substituem os conteúdos de Língua Portuguesa e Matemática.",
+            "E) São proibidos em escolas públicas estaduais."
+          ],
+          correta: 1,
+          comentario: "Gabarito: Letra B. A transversalidade pressupõe tratar questões sociais relevantes dentro das áreas curriculares existentes, sem criar novas disciplinas."
+        }
+      ],
+      ldb: [
+        {
+          enunciado: "Conforme o Art. 13 da LDB (Lei nº 9.394/1996), constitui incumbência dos docentes:",
+          alternativas: [
+            "A) Aplicar sanções penais aos responsáveis por alunos faltosos.",
+            "B) Estabelecer estratégias de recuperação para os alunos de menor rendimento e participar da elaboração da proposta pedagógica.",
+            "C) Definir unilateralmente o calendário escolar estadual sem aprovação da rede.",
+            "D) Substituir o Conselho Tutelar na emissão de medidas protetivas.",
+            "E) Excluir alunos com baixo desempenho das avaliações oficiais."
+          ],
+          correta: 1,
+          comentario: "Gabarito: Letra B. O Art. 13 da LDB estabelece entre as incumbências do docente participar da proposta pedagógica e criar estratégias de recuperação para alunos com menor rendimento."
+        }
+      ],
+      eca: [
+        {
+          enunciado: "De acordo com o Art. 56 do ECA (Lei nº 8.069/1990), os dirigentes de estabelecimentos de ensino fundamental devem comunicar ao Conselho Tutelar:",
+          alternativas: [
+            "A) Apenas as transferências de alunos entre escolas particulares.",
+            "B) Os casos de maus-tratos envolvendo seus alunos, reiteração de faltas injustificadas/evasão (esgotados os recursos escolares) e elevados níveis de repetência.",
+            "C) Somente as notas abaixo da média em provas bimestrais.",
+            "D) A contratação de professores temporários.",
+            "E) A realização de feiras culturais na escola."
+          ],
+          correta: 1,
+          comentario: "Gabarito: Letra B. Literalidade do Art. 56 do ECA sobre a comunicação obrigatória ao Conselho Tutelar."
+        }
+      ],
+      especial: [
+        {
+          enunciado: "Sobre o Atendimento Educacional Especializado (AEE) e a Lei Brasileira de Inclusão (Lei nº 13.146/2015), assinale a alternativa correta:",
+          alternativas: [
+            "A) O AEE substitui a frequência do estudante na sala de aula comum.",
+            "B) O AEE complementa ou suplementa a formação do estudante, sendo ofertado preferencialmente na rede regular de ensino.",
+            "C) É permitida a cobrança de taxa extra na matrícula para custear adaptações inclusivas.",
+            "D) Estudantes com deficiência não têm direito à matrícula em classes comuns.",
+            "E) O AEE destina-se apenas a alunos com deficiência visual."
+          ],
+          correta: 1,
+          comentario: "Gabarito: Letra B. O AEE complementa ou suplementa a formação escolar regular e não substitui o ensino comum."
+        }
+      ],
+      simulado_geral: [
+        {
+          enunciado: "Em uma escola estadual paulista, o conselho de classe discute formas de reduzir a evasão e melhorar a aprendizagem de uma turma do 9º ano. A conduta alinhada à LDB, ao ECA e ao Currículo Paulista é:",
+          alternativas: [
+            "A) Acionar o Conselho Tutelar após esgotar os recursos escolares diante de faltas reiteradas e organizar recuperação contínua com foco na aprendizagem.",
+            "B) Cancelar a matrícula dos alunos com mais de três faltas sem aviso prévio.",
+            "C) Manter aulas expositivas sem qualquer adaptação ou acompanhamento individualizado.",
+            "D) Transferir compulsoriamente os estudantes com dificuldade para outro turno sem diálogo.",
+            "E) Ignorar registros de frequência durante o ano letivo."
+          ],
+          correta: 0,
+          comentario: "Gabarito: Letra A. Combina a busca ativa e comunicação ao Conselho Tutelar (ECA) com estratégias contínuas de recuperação (LDB e Currículo Paulista)."
+        }
+      ],
+      pegadinhas_fgv: [
+        {
+          enunciado: "A banca FGV costuma criar armadilhas misturando conceitos legais. Sobre a obrigatoriedade escolar na LDB (Lei nº 9.394/1996), assinale a alternativa correta:",
+          alternativas: [
+            "A) A creche (0 a 3 anos) é etapa obrigatória da educação básica.",
+            "B) A educação básica é obrigatória e gratuita dos 4 aos 17 anos de idade.",
+            "C) O ensino religioso é obrigatório para todos os alunos da rede pública.",
+            "D) A carga horária mínima anual da educação básica é de 600 horas.",
+            "E) A frequência mínima exigida para aprovação no ensino fundamental é de 50%."
+          ],
+          correta: 1,
+          comentario: "Gabarito: Letra B. Pegadinha clássica: creche não é obrigatória (obrigatoriedade vai dos 4 aos 17 anos); ensino religioso é facultativo; carga horária mínima é de 800 horas; frequência mínima é de 75%."
+        }
+      ],
+      pegadinhas_pt: [
+        {
+          enunciado: "Assinale a alternativa em que o emprego do acento indicativo de crase está CORRETO segundo a gramática normativa cobrada pela FGV:",
+          alternativas: [
+            "A) Os candidatos chegaram à tempo de fazer a prova.",
+            "B) A diretora dirigiu-se à sala dos professores para a reunião.",
+            "C) Os alunos começaram à estudar ontem à noite.",
+            "D) O coordenador referiu-se à ela durante o encontro.",
+            "E) A entrega dos documentos ocorreu de segunda à sexta."
+          ],
+          correta: 1,
+          comentario: "Gabarito: Letra B. 'Dirigiu-se a + a sala' = 'à sala'. Não há crase antes de 'tempo' (masculino), antes de verbo no infinitivo ('estudar'), antes de pronome pessoal reto ('ela') ou em 'de ... a ...' sem artigo."
+        },
+        {
+          enunciado: "Em relação à regência verbal na norma culta, assinale a frase gramaticalmente correta:",
+          alternativas: [
+            "A) Os docentes assistiram o seminário pedagógico com atenção.",
+            "B) A nova norma visa o aperfeiçoamento das práticas avaliativas.",
+            "C) A medida implica sérias mudanças na rotina escolar.",
+            "D) Todos obedeceram as regras sem questionar.",
+            "E) O aluno preferiu ler do que assistir ao vídeo."
+          ],
+          correta: 2,
+          comentario: "Gabarito: Letra C. 'Implicar' no sentido de 'acarretar, ter como consequência' é transitivo direto ('implica sérias mudanças'). 'Assistir' (presenciar) e 'obedecer' pedem 'a'; 'preferir' pede 'a' e não 'do que'."
+        }
+      ],
+      portugues_fgv: [
+        {
+          enunciado: "Assinale a alternativa em que a concordância verbal está de acordo com a norma gramatical:",
+          alternativas: [
+            "A) Fazem dois anos que o currículo foi atualizado.",
+            "B) Haviam muitas dúvidas sobre o novo cronograma.",
+            "C) Devem existir outras soluções pedagógicas para a turma.",
+            "D) Faltam apenas três dias para encerrar o bimestre.",
+            "E) Sobrou poucas vagas na oficina de leitura."
+          ],
+          correta: 3,
+          comentario: "Gabarito: Letra D. O verbo 'faltar' concorda com seu sujeito ('apenas três dias' -> plural). 'Fazer' indicando tempo decorrido e 'haver' no sentido de 'existir' ficam no singular."
+        },
+        {
+          enunciado: "Assinale a alternativa em que o uso da vírgula atende à norma gramatical:",
+          alternativas: [
+            "A) Os professores da rede estadual, entregaram os planos hoje.",
+            "B) Embora chovesse muito, todos compareceram à formação.",
+            "C) A coordenadora apresentou, os resultados do simulado.",
+            "D) O diretor explicou que, a reunião foi adiada.",
+            "E) Todos os alunos, leram o texto."
+          ],
+          correta: 1,
+          comentario: "Gabarito: Letra B. A oração subordinada adverbial concessiva anteposta ('Embora chovesse muito') separa-se por vírgula da oração principal. Não se separa sujeito de verbo nem verbo de complemento."
+        }
+      ]
+    };
+
+    // =========================================================================
+    // MAPAS MENTAIS MASTER + MAPINHAS VISUAIS RAMIFICADOS
+    // =========================================================================
+    const MINDMAPS_DATA = {
+      curriculo: {
+        title: "🏛️ Mapa Mental Master: Currículo Paulista (SEDUC-SP)",
+        subtitle: "Homologado em 2019 (EI/EF) e 2020 (EM) • Alinhado à BNCC",
+        visualDiagram: {
+          centerNode: "🏛️ CURRÍCULO PAULISTA",
+          centerSub: "Base Comum + Parte Diversificada",
+          branches: [
+            {
+              color: "border-teal-400 bg-teal-50/70 text-teal-950",
+              badge: "bg-teal-600 text-white",
+              title: "1. Educação Integral",
+              nodes: ["Intelectual + Física", "Socioemocional + Cultural", "Não é só tempo integral"]
+            },
+            {
+              color: "border-blue-400 bg-blue-50/70 text-blue-950",
+              badge: "bg-blue-600 text-white",
+              title: "2. 5 Macrocompetências",
+              nodes: ["Autogestão & Resiliência", "Amabilidade & Empatia", "Abertura ao Novo"]
+            },
+            {
+              color: "border-amber-400 bg-amber-50/70 text-amber-950",
+              badge: "bg-amber-600 text-white",
+              title: "3. Ensino Médio (SP)",
+              nodes: ["FGB + Itinerários", "Projeto de Vida (Central)", "Protagonismo Juvenil"]
+            },
+            {
+              color: "border-purple-400 bg-purple-50/70 text-purple-950",
+              badge: "bg-purple-600 text-white",
+              title: "4. Avaliação & ATPC",
+              nodes: ["Formativa e Diagnóstica", "Recuperação Contínua", "Formação em Serviço"]
+            }
+          ]
+        },
+        cards: [
+          {
+            heading: "1. Fundamentos & Educação Integral",
+            items: [
+              "<strong>Alinhamento à BNCC:</strong> Define competências e habilidades essenciais que todos os estudantes do Estado de SP (redes pública e privada) têm direito de desenvolver.",
+              "<strong>Conceito de Educação Integral:</strong> Não se restringe ao tempo de permanência na escola; refere-se ao desenvolvimento pleno nas dimensões <em>intelectual, física, socioemocional e cultural</em>.",
+              "<strong>Equidade e Inclusão:</strong> Reconhece as desigualdades educacionais e exige práticas pedagógicas diferenciadas para garantir que todos aprendam."
+            ]
+          },
+          {
+            heading: "2. Competências Socioemocionais (5 Macrocompetências)",
+            items: [
+              "<strong>Autogestão:</strong> Foco, persistência, responsabilidade e organização.",
+              "<strong>Engajamento com os outros:</strong> Iniciativa social, assertividade e entusiasmo.",
+              "<strong>Amabilidade:</strong> Empatia, respeito e confiança.",
+              "<strong>Resiliência Emocional:</strong> Tolerância ao estresse, autoconfiança e tolerância à frustração.",
+              "<strong>Abertura ao Novo:</strong> Curiosidade para aprender, imaginação criativa e interesse artístico."
+            ]
+          },
+          {
+            heading: "3. Etapas e Componentes da Rede Paulista",
+            items: [
+              "<strong>Educação Infantil:</strong> Eixos estruturantes são <em>Interações e Brincadeiras</em> + 6 Direitos de Aprendizagem + 5 Campos de Experiências.",
+              "<strong>Ensino Fundamental:</strong> Foco na alfabetização até o 2º ano e progressão das habilidades por áreas do conhecimento.",
+              "<strong>Ensino Médio Paulista:</strong> Formação Geral Básica (FGB) articulada aos <em>Itinerários Formativos</em>, tendo o <strong>Projeto de Vida</strong> como eixo central do protagonismo juvenil."
+            ]
+          },
+          {
+            heading: "4. Avaliação, Recuperação e Trabalho Docente (ATPC)",
+            items: [
+              "<strong>Avaliação Processual e Formativa:</strong> Serve para diagnosticar dificuldades e replanejar o ensino, nunca apenas para classificar ou punir.",
+              "<strong>Recuperação Contínua e Intensiva:</strong> Deve ocorrer ao longo de todo o processo de ensino-aprendizagem sempre que detectada defasagem.",
+              "<strong>ATPC (Aula de Trabalho Pedagógico Coletivo):</strong> Espaço privilegiado de formação continuada em serviço e planejamento interdisciplinar."
+            ]
+          }
+        ],
+        fgvTrap: "⚠️ <strong>PEGADINHA DA FGV NO CURRÍCULO PAULISTA:</strong> A banca adora afirmar que 'Educação Integral significa obrigatoriamente jornada escolar de 7 horas diárias' (FALSO! É formação integral do sujeito, independentemente do turno) ou que 'as competências socioemocionais substituem os conteúdos cognitivos' (FALSO! Elas são desenvolvidas de forma integrada aos objetos de conhecimento)."
+      },
+      ldb: {
+        title: "📗 Mapa Mental Master: LDB (Lei nº 9.394/1996 Atualizada)",
+        subtitle: "Lei de Diretrizes e Bases da Educação Nacional • Artigos Campeões na FGV",
+        visualDiagram: {
+          centerNode: "📗 LDB • LEI 9.394/96",
+          centerSub: "Estrutura & Deveres Educacionais",
+          branches: [
+            {
+              color: "border-emerald-400 bg-emerald-50/70 text-emerald-950",
+              badge: "bg-emerald-600 text-white",
+              title: "1. Obrigatoriedade",
+              nodes: ["4 a 17 anos (Gratuita)", "Pré-escola + EF + EM", "Creche (0-3) NÃO é obrig."]
+            },
+            {
+              color: "border-sky-400 bg-sky-50/70 text-sky-950",
+              badge: "bg-sky-600 text-white",
+              title: "2. Carga & Frequência",
+              nodes: ["Mínimo 800h / 200 dias", "Frequência EF/EM: 75%", "Pré-escola: 60%"]
+            },
+            {
+              color: "border-indigo-400 bg-indigo-50/70 text-indigo-950",
+              badge: "bg-indigo-600 text-white",
+              title: "3. Incumbências (Arts. 12-13)",
+              nodes: ["Escola: Proposta Pedag.", "Docente: Recuperação", "Notificar faltas > 30%"]
+            },
+            {
+              color: "border-rose-400 bg-rose-50/70 text-rose-950",
+              badge: "bg-rose-600 text-white",
+              title: "4. Temas Obrigatórios",
+              nodes: ["Hist. Afro-Brasileira", "Hist. Indígena (Art. 26-A)", "Ens. Religioso: Facultativo"]
+            }
+          ]
+        },
+        cards: [
+          {
+            heading: "1. Dever do Estado e Obrigatoriedade (Art. 4º)",
+            items: [
+              "<strong>Educação Básica Obrigatória e Gratuita:</strong> Dos <strong>4 aos 17 anos</strong> de idade (Pré-escola, Ensino Fundamental e Ensino Médio).",
+              "<strong>Creche (0 a 3 anos):</strong> É direito da criança e dever do Estado ofertar, mas <em>NÃO é etapa obrigatória</em> para a família.",
+              "<strong>Ensino Público Gratuito:</strong> Acesso público e gratuito aos ensinos fundamental e médio para todos os que não os concluíram na idade própria."
+            ]
+          },
+          {
+            heading: "2. Carga Horária, Dias Letivos e Frequência (Art. 24 e 31)",
+            items: [
+              "<strong>Regra Geral (EF e EM):</strong> Mínimo de <strong>800 horas</strong> distribuídas em, no mínimo, <strong>200 dias</strong> de efetivo trabalho escolar (excluído o tempo de exames finais).",
+              "<strong>Frequência Mínima para Aprovação:</strong> <strong>75%</strong> do total de horas letivas no Ensino Fundamental e Médio; <strong>60%</strong> na Educação Infantil (Pré-escola).",
+              "<strong>Ensino Médio (Novo EM):</strong> Carga horária mínima ampliada progressivamente para 1.000 horas anuais (total mínimo de 3.000 horas nos 3 anos)."
+            ]
+          },
+          {
+            heading: "3. Incumbências da Escola vs. Docentes (Arts. 12 e 13)",
+            items: [
+              "<strong>Estabelecimento de Ensino (Art. 12):</strong> Elaborar e executar sua proposta pedagógica; administrar pessoal e recursos; velar pelo cumprimento do plano de trabalho; <strong>notificar ao Conselho Tutelar</strong> a relação dos alunos com quantidade de faltas acima de <strong>30%</strong> do percentual permitido em lei.",
+              "<strong>Docentes (Art. 13):</strong> Participar da elaboração da proposta pedagógica; elaborar e cumprir plano de trabalho; zelar pela aprendizagem; <strong>estabelecer estratégias de recuperação</strong> para alunos de menor rendimento; ministrar dias letivos e horas-aula."
+            ]
+          },
+          {
+            heading: "4. Currículo, Temas Obrigatórios e Gestão Democrática",
+            items: [
+              "<strong>Art. 26-A (Obrigatório):</strong> Estudo da <strong>História e Cultura Afro-Brasileira e Indígena</strong> nos estabelecimentos de EF e EM (públicos e privados), especialmente nas áreas de Educação Artística, Literatura e História Brasileira.",
+              "<strong>Ensino Religioso (Art. 33):</strong> Parte integrante da formação básica do cidadão, constitui disciplina dos horários normais das escolas públicas de EF, mas é de <strong>matrícula facultativa</strong>.",
+              "<strong>Gestão Democrática (Art. 14):</strong> Participação dos profissionais da educação na elaboração do PPP e participação das comunidades escolar e local em Conselhos Escolares."
+            ]
+          }
+        ],
+        fgvTrap: "⚠️ <strong>PEGADINHA DA FGV NA LDB:</strong> Cuidado com o percentual de faltas do Art. 12! A escola notifica o Conselho Tutelar quando as faltas ultrapassarem <strong>30% do percentual permitido em lei</strong> (e não 30% do total de aulas!). Como o limite permitido de faltas é 25%, 30% de 25% equivale a <strong>7,5% de faltas do total de aulas</strong>."
+      },
+      eca: {
+        title: "📙 Mapa Mental Master: ECA (Lei nº 8.069/1990)",
+        subtitle: "Estatuto da Criança e do Adolescente • Arts. 53 a 59 (Direito à Educação)",
+        visualDiagram: {
+          centerNode: "📙 ECA • LEI 8.069/90",
+          centerSub: "Proteção Integral • Arts. 53 a 59",
+          branches: [
+            {
+              color: "border-orange-400 bg-orange-50/70 text-orange-950",
+              badge: "bg-orange-600 text-white",
+              title: "1. Faixas Etárias (Art. 2º)",
+              nodes: ["Criança: até 12 incompletos", "Adolescente: 12 a 18 anos", "Excepcional: 18 a 21 anos"]
+            },
+            {
+              color: "border-amber-400 bg-amber-50/70 text-amber-950",
+              badge: "bg-amber-600 text-white",
+              title: "2. Direitos do Aluno (Art. 53)",
+              nodes: ["Igualdade de acesso", "Respeito dos educadores", "Contestar critérios avaliativos"]
+            },
+            {
+              color: "border-red-400 bg-red-50/70 text-red-950",
+              badge: "bg-red-600 text-white",
+              title: "3. Conselho Tutelar (Art. 56)",
+              nodes: ["Maus-tratos (suspeita/conf.)", "Faltas/Evasão (após esgotar)", "Elevados níveis repetência"]
+            },
+            {
+              color: "border-slate-400 bg-slate-50/90 text-slate-950",
+              badge: "bg-slate-700 text-white",
+              title: "4. Crime / Infração",
+              nodes: ["Omitir maus-tratos: Infração", "Vexame/Constrangimento: Crime", "Matricula: Dever dos pais"]
+            }
+          ]
+        },
+        cards: [
+          {
+            heading: "1. Conceitos Básicos e Doutrina da Proteção Integral",
+            items: [
+              "<strong>Criança (Art. 2º):</strong> Pessoa até <strong>12 anos de idade incompletos</strong>.",
+              "<strong>Adolescente (Art. 2º):</strong> Pessoa entre <strong>12 e 18 anos de idade</strong> (aplica-se excepcionalmente entre 18 e 21 anos nos casos previstos em lei).",
+              "<strong>Prioridade Absoluta (Art. 4º):</strong> Primazia de receber proteção e socorro, precedência de atendimento nos serviços públicos e destinação privilegiada de recursos."
+            ]
+          },
+          {
+            heading: "2. Direitos do Educando na Escola (Art. 53)",
+            items: [
+              "<strong>I - Igualdade de condições</strong> para o acesso e permanência na escola.",
+              "<strong>II - Direito de ser respeitado</strong> por seus educadores.",
+              "<strong>III - Direito de contestar critérios avaliativos</strong>, podendo recorrer às instâncias escolares superiores.",
+              "<strong>IV - Direito de organização e participação</strong> em entidades estudantis (grêmios).",
+              "<strong>V - Acesso à escola pública e gratuita, próxima de sua residência</strong>, garantindo-se vagas no mesmo estabelecimento a irmãos que frequentem a mesma etapa ou ciclo."
+            ]
+          },
+          {
+            heading: "3. Comunicação Obrigatória ao Conselho Tutelar (Art. 56)",
+            items: [
+              "Os dirigentes de estabelecimentos de ensino fundamental comunicarão ao Conselho Tutelar os casos de:",
+              "<strong>I - Maus-tratos</strong> envolvendo seus alunos (mesmo mera suspeita ou confirmação — Art. 13).",
+              "<strong>II - Reiteração de faltas injustificadas e de evasão escolar</strong>, <em>esgotados os recursos escolares</em>.",
+              "<strong>III - Elevados níveis de repetência.</strong>"
+            ]
+          },
+          {
+            heading: "4. Crimes e Infrações Administrativas Relacionados à Escola",
+            items: [
+              "<strong>Art. 245 (Infração Administrativa):</strong> Deixar o médico, professor ou responsável por estabelecimento de atenção à saúde e de ensino fundamental, pré-escola ou creche, de comunicar à autoridade competente os casos de que tenha conhecimento, envolvendo suspeita ou confirmação de maus-tratos (multa de 3 a 20 salários de referência).",
+              "<strong>Art. 232 (Crime):</strong> Submeter criança ou adolescente sob sua autoridade, guarda ou vigilância a <strong>vexame ou a constrangimento</strong> (detenção de 6 meses a 2 anos)."
+            ]
+          }
+        ],
+        fgvTrap: "⚠️ <strong>PEGADINHA DA FGV NO ECA:</strong> No Art. 56, a comunicação ao Conselho Tutelar por faltas injustificadas exige que tenham sido <strong>esgotados os recursos escolares</strong> antes! Já nos casos de <strong>maus-tratos</strong>, a comunicação deve ser <strong>imediata</strong> (não espera esgotar recursos da escola)."
+      },
+      especial: {
+        title: "♿ Mapa Mental Master: Educação Especial, AEE & LBI",
+        subtitle: "Política Nacional (PNEEPEI) + Resolução CNE/CEB 04/2009 + Lei 13.146/2015",
+        visualDiagram: {
+          centerNode: "♿ EDUCAÇÃO INCLUSIVA",
+          centerSub: "AEE + LBI (Lei 13.146/2015)",
+          branches: [
+            {
+              color: "border-purple-400 bg-purple-50/70 text-purple-950",
+              badge: "bg-purple-600 text-white",
+              title: "1. Público-Alvo (PAEE)",
+              nodes: ["Pessoa c/ Deficiência", "Transtorno Espectro Autista", "Altas Habilidades/Superdot."]
+            },
+            {
+              color: "border-indigo-400 bg-indigo-50/70 text-indigo-950",
+              badge: "bg-indigo-600 text-white",
+              title: "2. Regras do AEE",
+              nodes: ["Complementa/Suplementa", "NÃO substitui sala comum", "Preferenc. no contraturno"]
+            },
+            {
+              color: "border-emerald-400 bg-emerald-50/70 text-emerald-950",
+              badge: "bg-emerald-600 text-white",
+              title: "3. Conceitos da LBI",
+              nodes: ["Desenho Universal", "Tecnologia Assistiva", "Adaptações Razoáveis"]
+            },
+            {
+              color: "border-rose-400 bg-rose-50/70 text-rose-950",
+              badge: "bg-rose-600 text-white",
+              title: "4. Proibições Legais",
+              nodes: ["Proibido recusar matrícula", "Proibido cobrar taxa extra", "Crime: reclusão 2 a 5 anos"]
+            }
+          ]
+        },
+        cards: [
+          {
+            heading: "1. Público-Alvo da Educação Especial (PAEE)",
+            items: [
+              "<strong>Estudantes com Deficiência:</strong> Impedimentos de longo prazo de natureza física, mental, intelectual ou sensorial.",
+              "<strong>Estudantes com Transtorno do Espectro Autista (TEA):</strong> Equiparados legalmente à pessoa com deficiência para todos os efeitos legais (Lei 12.764/12).",
+              "<strong>Estudantes com Altas Habilidades / Superdotação:</strong> Recebem <em>suplementação</em> curricular para potencializar seus talentos."
+            ]
+          },
+          {
+            heading: "2. Atendimento Educacional Especializado (AEE)",
+            items: [
+              "<strong>Natureza:</strong> Modalidade transversal que <strong>complementa</strong> (deficiência/TEA) ou <strong>suplementa</strong> (altas habilidades) a formação do estudante.",
+              "<strong>NÃO Substitutivo:</strong> O AEE <em>nunca substitui</em> a escolarização na sala de aula comum.",
+              "<strong>Local e Horário:</strong> Realizado prioritariamente na Sala de Recursos Multifuncionais (SRM) da própria escola ou de outra escola, no <strong>turno inverso (contraturno)</strong>."
+            ]
+          },
+          {
+            heading: "3. Conceitos-Chave da LBI (Lei nº 13.146/2015)",
+            items: [
+              "<strong>Desenho Universal:</strong> Concepção de produtos, ambientes, programas e serviços a serem usados por todas as pessoas, sem necessidade de adaptação específica.",
+              "<strong>Tecnologia Assistiva:</strong> Produtos, equipamentos, recursos e práticas que promovem funcionalidade e autonomia.",
+              "<strong>Adaptações Razoáveis:</strong> Modificações necessárias e adequadas que não acarretem ônus desproporcional.",
+              "<strong>Profissional de Apoio Escolar:</strong> Atua na alimentação, higiene e locomoção (não exerce atividades pedagógicas privativas do professor)."
+            ]
+          },
+          {
+            heading: "4. Garantias Legais e Vedação de Cobrança (Art. 28 LBI)",
+            items: [
+              "<strong>Proibição de Taxa Extra:</strong> É expressamente <strong>vedada às instituições privadas</strong> (e públicas) a cobrança de valores adicionais de qualquer natureza em suas mensalidades, anuidades e matrículas para custear acessibilidade ou apoio.",
+              "<strong>Recusa de Matrícula é Crime:</strong> Recusar, suspender, procrastinar ou cancelar inscrição de aluno em estabelecimento de ensino por motivo de deficiência constitui crime punível com reclusão de 2 a 5 anos e multa (Lei 7.853/89)."
+            ]
+          }
+        ],
+        fgvTrap: "⚠️ <strong>PEGADINHA DA FGV EM EDUCAÇÃO ESPECIAL:</strong> A FGV adora confundir <em>Transtornos Funcionais Específicos</em> (Dislexia, TDAH, Discalculia) com o Público-Alvo da Educação Especial. Atenção: Dislexia e TDAH têm direito a acompanhamento específico (Lei 14.254/21), mas <strong>não integram</strong> a definição estrita de Público-Alvo do AEE (que é Deficiência, TEA e Altas Habilidades/Superdotação)."
+      },
+      gramatica: {
+        title: "🔤 Mapa Mental Master: Gramática Normativa Padrão FGV",
+        subtitle: "Os 6 Assuntos Mais Cobrados pela Banca FGV em Língua Portuguesa",
+        visualDiagram: {
+          centerNode: "🔤 GRAMÁTICA FGV",
+          centerSub: "6 Pilares Campeões de Prova",
+          branches: [
+            {
+              color: "border-cyan-400 bg-cyan-50/70 text-cyan-950",
+              badge: "bg-cyan-600 text-white",
+              title: "1. Crase Obrigatória/Proibida",
+              nodes: ["Prep. 'a' + Artigo 'a'", "Proibida antes de verbo", "Proibida antes masc./pron."]
+            },
+            {
+              color: "border-amber-400 bg-amber-50/70 text-amber-950",
+              badge: "bg-amber-600 text-white",
+              title: "2. Regência Verbal",
+              nodes: ["Assistir (ver) = pede 'a'", "Visar (objetivar) = pede 'a'", "Implicar (acarretar) = VTD"]
+            },
+            {
+              color: "border-emerald-400 bg-emerald-50/70 text-emerald-950",
+              badge: "bg-emerald-600 text-white",
+              title: "3. Concordância Verbal",
+              nodes: ["Haver (existir) = Singular", "Fazer (tempo) = Singular", "VTD + SE = Concorda c/ suj."]
+            },
+            {
+              color: "border-rose-400 bg-rose-50/70 text-rose-950",
+              badge: "bg-rose-600 text-white",
+              title: "4. Conectivos & Pontuação",
+              nodes: ["Conquanto = Concessão", "Porquanto = Explicação", "Não separar Suj. + Verbo"]
+            }
+          ]
+        },
+        cards: [
+          {
+            heading: "1. Crase: Casos Proibidos vs. Obrigatórios",
+            items: [
+              "<strong>Regra de Ouro:</strong> Fusão da preposição <em>a</em> + artigo definido feminino <em>a(s)</em> ou pronome demonstrativo <em>aquele(s)/aquela(s)/aquilo</em>.",
+              "<strong>NUNCA ocorre crase:</strong> Antes de verbo (<em>começou a estudar</em>), antes de palavra masculina (<em>andou a cavalo</em>), antes de pronome pessoal/indefinido/tratamento (<em>referiu-se a ela, a toda aluna, a Vossa Senhoria</em>), e em expressões de palavras repetidas (<em>cara a cara, dia a dia</em>).",
+              "<strong>Casos Facultativos:</strong> Antes de pronome possessivo feminino singular (<em>referiu-se a/à sua aluna</em>), antes de nome próprio feminino (<em>entreguei a/à Maria</em>) e após a preposição <em>até</em>."
+            ]
+          },
+          {
+            heading: "2. Regência Verbal (Os Favoritos da FGV)",
+            items: [
+              "<strong>Assistir:</strong> No sentido de <em>ver/presenciar</em> é transitivo indireto com preposição <strong>a</strong> (<em>Assistimos ao filme</em> — não aceita 'lhe'). No sentido de <em>ajudar/prestar assistência</em> é transitivo direto.",
+              "<strong>Visar:</strong> No sentido de <em>objetivar/ter em vista</em> exige preposição <strong>a</strong> (<em>O projeto visa ao sucesso</em>).",
+              "<strong>Implicar:</strong> No sentido de <em>acarretar/ter como consequência</em> é transitivo direto, <strong>SEM preposição 'em'</strong> (<em>A mudança implica novos desafios</em>).",
+              "<strong>Preferir:</strong> Exige preposição <strong>a</strong> e rejeita 'do que' ou 'mais' (<em>Prefiro estudar a descansar</em>)."
+            ]
+          },
+          {
+            heading: "3. Concordância Verbal & Partícula 'SE'",
+            items: [
+              "<strong>Verbos Impessoais (Sempre no Singular):</strong> <em>Haver</em> no sentido de existir (<em>Havia muitos alunos</em>) e <em>Fazer</em> indicando tempo decorrido (<em>Faz dois anos</em>). Atenção: o verbo <em>Existir</em> é pessoal e vai para o plural (<em>Existem muitas regras</em>)!",
+              "<strong>VTD + SE (Partícula Apassivadora):</strong> O verbo concorda com o sujeito paciente (<em>Analisaram-se os planos</em> = Os planos foram analisados).",
+              "<strong>VTI / VI + SE (Índice de Indeterminação do Sujeito):</strong> O verbo fica obrigatoriamente na <strong>3ª pessoa do singular</strong> (<em>Precisa-se de professores</em>)."
+            ]
+          },
+          {
+            heading: "4. Conectivos (Conjunções) e Pontuação",
+            items: [
+              "<strong>Concessão (ideia contrária sem impedir):</strong> <em>Embora, conquanto, ainda que, posto que, malgrado, não obstante.</em>",
+              "<strong>Explicação / Causa:</strong> <em>Porquanto, visto que, uma vez que, já que.</em>",
+              "<strong>Proibição Absoluta na Vírgula:</strong> Nunca se separa por vírgula única o <strong>sujeito do verbo</strong> nem o <strong>verbo de seus complementos</strong> (OD/OI). Orações adverbiais antepostas deslocadas (<em>Embora chovesse, fomos à escola</em>) exigem vírgula."
+            ]
+          }
+        ],
+        fgvTrap: "⚠️ <strong>PEGADINHA DA FGV EM GRAMÁTICA:</strong> A banca ama trocar <strong>CONQUANTO</strong> (= <em>embora</em>, valor concessivo) por <strong>PORQUANTO</strong> (= <em>porque</em>, valor explicativo/causal), e cobrar a locução <strong>'a medida em que'</strong> (que NÃO leva crase, pois significa 'pelo fato de que') contra <strong>'à medida que'</strong> (que LEVA crase, pois indica proporção)."
+      }
+    };
+
+    // =========================================================================
+    // ESTADO E INICIALIZAÇÃO DO APLICATIVO
+    // =========================================================================
+    let appState = {
+      hits: 0,
+      misses: 0,
+      targetDate: APP_CONFIG.TARGET_DATE,
+      freeQuestionsUsed: 0,
+      isVIP: false,
+      vipUser: '',
+      currentTopic: null,
+      currentQuestion: null,
+      selectedAlternative: null,
+      isAnswered: false
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('link-kiwify-47').href = APP_CONFIG.KIWIFY_LINK_47;
+      document.getElementById('link-kiwify-mensal').href = APP_CONFIG.KIWIFY_LINK_19_90;
+
+      carregarEstado();
+      renderizarMenu();
+      atualizarPlacar();
+      atualizarCronometro();
+      atualizarStatusVIP();
+      selecionarAbaMapa('curriculo');
+      renderizarAtualizacoes();
+    });
+
+    function carregarEstado() {
+      try {
+        const stats = JSON.parse(localStorage.getItem('seduc2027_stats') || '{}');
+        appState.hits = Number(stats.hits) || 0;
+        appState.misses = Number(stats.misses) || 0;
+
+        const savedDate = localStorage.getItem('seduc2027_targetDate');
+        if (savedDate) appState.targetDate = savedDate;
+
+        const savedFree = localStorage.getItem('seduc2027_freeUsed');
+        if (savedFree !== null) appState.freeQuestionsUsed = parseInt(savedFree, 10) || 0;
+
+        const savedVIP = JSON.parse(localStorage.getItem('seduc2027_vip') || '{}');
+        if (savedVIP.isVIP) {
+          appState.isVIP = true;
+          appState.vipUser = savedVIP.user || 'Professor VIP';
+        }
+      } catch (e) {
+        console.warn('Erro ao carregar estado:', e);
+      }
+    }
+
+    function salvarEstado() {
+      try {
+        localStorage.setItem('seduc2027_stats', JSON.stringify({
+          hits: appState.hits,
+          misses: appState.misses
+        }));
+        localStorage.setItem('seduc2027_targetDate', appState.targetDate);
+        localStorage.setItem('seduc2027_freeUsed', String(appState.freeQuestionsUsed));
+        localStorage.setItem('seduc2027_vip', JSON.stringify({
+          isVIP: appState.isVIP,
+          user: appState.vipUser
+        }));
+      } catch (e) {
+        console.warn('Erro ao salvar estado:', e);
+      }
+    }
+
+    function showToast(msg, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const styles = {
+        success: 'bg-emerald-600 text-white',
+        error: 'bg-rose-600 text-white',
+        info: 'bg-slate-800 text-white'
+      };
+      el.className = `${styles[type] || styles.info} px-4 py-3 rounded-xl shadow-lg text-sm font-semibold pointer-events-auto animate-slide-up`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => el.remove(), 250);
+      }, 3000);
+    }
+
+    function atualizarPlacar() {
+      const total = appState.hits + appState.misses;
+      const rate = total > 0 ? Math.round((appState.hits / total) * 100) : 0;
+      document.getElementById('stat-hits').textContent = appState.hits;
+      document.getElementById('stat-misses').textContent = appState.misses;
+      document.getElementById('stat-rate').textContent = `${rate}%`;
+    }
+
+    function solicitarResetPlacar() {
+      const modal = document.getElementById('confirm-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      document.getElementById('confirm-cancel-btn').onclick = () => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      };
+
+      document.getElementById('confirm-ok-btn').onclick = () => {
+        appState.hits = 0;
+        appState.misses = 0;
+        salvarEstado();
+        atualizarPlacar();
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        showToast('Estatísticas zeradas!', 'info');
+      };
+    }
+
+    function atualizarStatusVIP() {
+      const badge = document.getElementById('account-status-badge');
+      const headerBtn = document.getElementById('btn-header-vip');
+
+      if (appState.isVIP) {
+        badge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300';
+        badge.textContent = `👑 VIP Ativo (${appState.vipUser})`;
+        badge.onclick = null;
+
+        headerBtn.className = 'px-3 py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-xs shadow-sm cursor-default';
+        headerBtn.textContent = '👑 VIP Ativo';
+        headerBtn.onclick = null;
+      } else {
+        const restantes = Math.max(0, APP_CONFIG.FREE_TRIAL_LIMIT - appState.freeQuestionsUsed);
+        badge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold bg-amber-100 text-amber-800 border border-amber-300 hover:bg-amber-200 transition';
+        badge.textContent = `🎁 Teste Grátis: ${restantes}/${APP_CONFIG.FREE_TRIAL_LIMIT} restantes`;
+        badge.onclick = () => abrirModalPaywall(false);
+      }
+    }
+
+    function abrirModalPaywall(isBlocked = false) {
+      const modal = document.getElementById('paywall-modal');
+      const title = document.getElementById('paywall-title');
+      const subtitle = document.getElementById('paywall-subtitle');
+
+      if (isBlocked) {
+        title.textContent = 'Seus 4 Simulados Gratuitos Terminaram!';
+        subtitle.innerHTML = 'Libere agora o <strong>acesso ilimitado</strong> a todos os simulados estilo FGV, mapas mentais master e PDFs exclusivos até <strong>25/04/2027</strong>.';
+      } else {
+        title.textContent = 'Desbloqueie o Simulador Completo!';
+        subtitle.innerHTML = 'Garanta acesso ilimitado ao Currículo Paulista, Simulado Geral, Gramática FGV, Mapas Mentais e PDFs VIP.';
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function fecharModalPaywall() {
+      const modal = document.getElementById('paywall-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function validarAcessoVIP(event) {
+      event.preventDefault();
+      const login = document.getElementById('vip-login-input').value.trim();
+      const senha = document.getElementById('vip-pass-input').value.trim().toUpperCase();
+
+      if (!login || !senha) {
+        showToast('Preencha o login e a senha.', 'error');
+        return;
+      }
+
+      const valida = APP_CONFIG.VALID_PASSWORDS.some(item => item.toUpperCase() === senha);
+      if (valida) {
+        appState.isVIP = true;
+        appState.vipUser = login;
+        salvarEstado();
+        atualizarStatusVIP();
+        renderizarAtualizacoes();
+        fecharModalPaywall();
+        showToast(`Acesso VIP liberado para ${login}!`, 'success');
+      } else {
+        showToast('Senha inválida. Confira a senha enviada após a compra.', 'error');
+      }
+    }
+
+    function atualizarCronometro() {
+      const hoje = new Date();
+      hoje.setHours(0, 0, 0, 0);
+
+      const [ano, mes, dia] = appState.targetDate.split('-').map(Number);
+      const alvo = new Date(ano, mes - 1, dia);
+      alvo.setHours(0, 0, 0, 0);
+
+      const dias = Math.max(0, Math.ceil((alvo - hoje) / (1000 * 60 * 60 * 24)));
+      const semanas = Math.floor(dias / 7);
+      const meses = (dias / 30.44).toFixed(1).replace('.0', '');
+      const dataFormatada = `${String(dia).padStart(2, '0')}/${String(mes).padStart(2, '0')}/${ano}`;
+
+      document.getElementById('banner-days-count').textContent = dias;
+      document.getElementById('banner-target-date').textContent = dataFormatada;
+
+      document.getElementById('detail-days').textContent = dias;
+      document.getElementById('detail-weeks').textContent = semanas;
+      document.getElementById('detail-months').textContent = meses;
+      document.getElementById('projected-questions').textContent = (dias * 10).toLocaleString('pt-BR');
+      document.getElementById('exam-date-input').value = appState.targetDate;
+    }
+
+    function salvarNovaDataProva() {
+      const novaData = document.getElementById('exam-date-input').value;
+      if (!novaData) {
+        showToast('Escolha uma data válida.', 'error');
+        return;
+      }
+      appState.targetDate = novaData;
+      salvarEstado();
+      atualizarCronometro();
+      showToast('Data da prova atualizada!', 'success');
+    }
+
+    function renderizarMenu() {
+      const grid = document.getElementById('menu-grid');
+      grid.innerHTML = MENU_ITEMS.map(item => `
+        <button onclick="handleMenuClick('${item.id}')"
+          class="${item.bgClass} text-white rounded-2xl p-4 sm:p-5 text-left shadow-sm hover:shadow-md active:scale-[0.98] transition-all flex flex-col justify-between min-h-[126px] sm:min-h-[138px] group">
+          <div class="flex items-start justify-between w-full mb-3">
+            <span class="text-2xl sm:text-3xl bg-white/15 w-11 h-11 rounded-xl flex items-center justify-center group-hover:scale-105 transition-transform">
+              ${item.icon}
+            </span>
+            <span class="text-white/70 group-hover:text-white text-sm font-bold">→</span>
+          </div>
+          <div>
+            <h3 class="font-display font-bold text-sm sm:text-base leading-snug">${item.title}</h3>
+            <p class="text-[11px] sm:text-xs text-white/85 mt-0.5 line-clamp-1">${item.subtitle}</p>
+          </div>
+        </button>
+      `).join('');
+    }
+
+    function esconderViews() {
+      document.getElementById('view-menu').classList.add('hidden');
+      document.getElementById('view-question').classList.add('hidden');
+      document.getElementById('view-mindmap').classList.add('hidden');
+      document.getElementById('view-countdown').classList.add('hidden');
+      document.getElementById('view-updates').classList.add('hidden');
+    }
+
+    function voltarAoMenu() {
+      esconderViews();
+      document.getElementById('view-menu').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function abrirPainelCronometro() {
+      esconderViews();
+      atualizarCronometro();
+      document.getElementById('view-countdown').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function handleMenuClick(id) {
+      const item = MENU_ITEMS.find(i => i.id === id);
+      if (!item) return;
+
+      if (item.type === 'mindmap') {
+        esconderViews();
+        document.getElementById('view-mindmap').classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else if (item.type === 'countdown') {
+        abrirPainelCronometro();
+      } else if (item.type === 'updates') {
+        esconderViews();
+        renderizarAtualizacoes();
+        document.getElementById('view-updates').classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else if (item.type === 'question') {
+        if (!appState.isVIP && appState.freeQuestionsUsed >= APP_CONFIG.FREE_TRIAL_LIMIT) {
+          abrirModalPaywall(true);
+          return;
+        }
+        appState.currentTopic = item;
+        carregarQuestao(item);
+      }
+    }
+
+    function carregarQuestao(topic) {
+      esconderViews();
+      document.getElementById('view-question').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      const badge = document.getElementById('question-topic-badge');
+      badge.className = `inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold text-white shadow-sm ${topic.badgeClass}`;
+      badge.innerHTML = `<span>${topic.icon}</span><span>${topic.title}</span>`;
+
+      document.getElementById('question-loading').classList.remove('hidden');
+      document.getElementById('question-card').classList.add('hidden');
+      document.getElementById('feedback-section').classList.add('hidden');
+      document.getElementById('confirm-answer-bar').classList.remove('hidden');
+      document.getElementById('free-trial-tag').classList.add('hidden');
+
+      appState.selectedAlternative = null;
+      appState.isAnswered = false;
+      document.getElementById('btn-submit-answer').disabled = true;
+
+      setTimeout(() => {
+        if (!appState.isVIP) {
+          const q = EASY_TRIAL_QUESTIONS[topic.id] || EASY_TRIAL_QUESTIONS.portugues_fgv;
+          document.getElementById('free-trial-tag').classList.remove('hidden');
+          renderizarQuestao(q);
+        } else {
+          const lista = QUESTION_BANK[topic.id] || QUESTION_BANK.portugues_fgv;
+          const q = lista[Math.floor(Math.random() * lista.length)];
+          renderizarQuestao(q);
+        }
+      }, 250);
+    }
+
+    function renderizarQuestao(q) {
+      appState.currentQuestion = q;
+      document.getElementById('question-loading').classList.add('hidden');
+      document.getElementById('question-card').classList.remove('hidden');
+
+      document.getElementById('question-stem').innerHTML = `<p>${escapeHTML(q.enunciado)}</p>`;
+
+      const letters = ['A', 'B', 'C', 'D', 'E'];
+      document.getElementById('alternatives-container').innerHTML = q.alternativas.map((alt, idx) => {
+        const clean = alt.replace(/^[A-E][\)\.\-]\s*/i, '');
+        return `
+          <button type="button" onclick="selecionarAlternativa(${idx})" id="alt-btn-${idx}"
+            class="w-full text-left p-4 rounded-xl border-2 border-slate-200 bg-white hover:border-indigo-400 transition flex items-start gap-3.5">
+            <span id="alt-badge-${idx}" class="w-8 h-8 rounded-lg bg-slate-100 text-slate-700 font-display font-bold text-sm flex items-center justify-center shrink-0">
+              ${letters[idx]}
+            </span>
+            <span class="text-sm sm:text-base text-slate-700 leading-relaxed pt-0.5">${escapeHTML(clean)}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selecionarAlternativa(index) {
+      if (appState.isAnswered) return;
+      appState.selectedAlternative = index;
+      document.getElementById('btn-submit-answer').disabled = false;
+
+      for (let i = 0; i < 5; i++) {
+        const btn = document.getElementById(`alt-btn-${i}`);
+        const badge = document.getElementById(`alt-badge-${i}`);
+        if (i === index) {
+          btn.className = 'w-full text-left p-4 rounded-xl border-2 border-indigo-600 bg-indigo-50/70 transition flex items-start gap-3.5';
+          badge.className = 'w-8 h-8 rounded-lg bg-indigo-600 text-white font-display font-bold text-sm flex items-center justify-center shrink-0';
+        } else {
+          btn.className = 'w-full text-left p-4 rounded-xl border-2 border-slate-200 bg-white transition flex items-start gap-3.5';
+          badge.className = 'w-8 h-8 rounded-lg bg-slate-100 text-slate-700 font-display font-bold text-sm flex items-center justify-center shrink-0';
+        }
+      }
+    }
+
+    function confirmarResposta() {
+      if (appState.selectedAlternative === null || appState.isAnswered) return;
+
+      appState.isAnswered = true;
+      const chosen = appState.selectedAlternative;
+      const correct = appState.currentQuestion.correta;
+      const acertou = chosen === correct;
+
+      if (acertou) appState.hits++;
+      else appState.misses++;
+
+      if (!appState.isVIP) {
+        appState.freeQuestionsUsed++;
+        atualizarStatusVIP();
+      }
+
+      salvarEstado();
+      atualizarPlacar();
+
+      for (let i = 0; i < 5; i++) {
+        const btn = document.getElementById(`alt-btn-${i}`);
+        const badge = document.getElementById(`alt-badge-${i}`);
+        btn.disabled = true;
+
+        if (i === correct) {
+          btn.className = 'w-full text-left p-4 rounded-xl border-2 border-emerald-600 bg-emerald-50 transition flex items-start gap-3.5';
+          badge.className = 'w-8 h-8 rounded-lg bg-emerald-600 text-white font-display font-bold text-sm flex items-center justify-center shrink-0';
+        } else if (i === chosen && !acertou) {
+          btn.className = 'w-full text-left p-4 rounded-xl border-2 border-rose-600 bg-rose-50 transition flex items-start gap-3.5';
+          badge.className = 'w-8 h-8 rounded-lg bg-rose-600 text-white font-display font-bold text-sm flex items-center justify-center shrink-0';
+        } else {
+          btn.className = 'w-full text-left p-4 rounded-xl border border-slate-200 bg-slate-50 opacity-60 flex items-start gap-3.5';
+        }
+      }
+
+      document.getElementById('confirm-answer-bar').classList.add('hidden');
+      const feedback = document.getElementById('feedback-section');
+      feedback.classList.remove('hidden');
+
+      const banner = document.getElementById('result-banner');
+      const letters = ['A', 'B', 'C', 'D', 'E'];
+
+      if (acertou) {
+        banner.className = 'p-4 rounded-xl mb-5 flex items-center gap-3 bg-emerald-100 border border-emerald-300 text-emerald-950';
+        banner.innerHTML = `<span class="text-2xl">🎉</span><div><p class="font-display font-bold text-base">Você acertou!</p><p class="text-xs sm:text-sm">Gabarito: <strong>Letra ${letters[correct]}</strong>.</p></div>`;
+      } else {
+        banner.className = 'p-4 rounded-xl mb-5 flex items-center gap-3 bg-rose-100 border border-rose-300 text-rose-950';
+        banner.innerHTML = `<span class="text-2xl">⚠️</span><div><p class="font-display font-bold text-base">Você errou esta questão.</p><p class="text-xs sm:text-sm">Você marcou <strong>Letra ${letters[chosen]}</strong>; correta: <strong>Letra ${letters[correct]}</strong>.</p></div>`;
+      }
+
+      document.getElementById('explanation-text').innerHTML = `<p>${escapeHTML(appState.currentQuestion.comentario)}</p>`;
+    }
+
+    function gerarProximaQuestaoMesmoTema() {
+      if (!appState.isVIP && appState.freeQuestionsUsed >= APP_CONFIG.FREE_TRIAL_LIMIT) {
+        abrirModalPaywall(true);
+        return;
+      }
+      if (appState.currentTopic) {
+        carregarQuestao(appState.currentTopic);
+      }
+    }
+
+    function selecionarAbaMapa(tabKey) {
+      document.querySelectorAll('.mindmap-tab').forEach(btn => {
+        if (btn.dataset.tab === tabKey) {
+          btn.className = 'mindmap-tab px-4 py-2 rounded-xl text-sm font-bold transition bg-indigo-600 text-white shadow-sm';
+        } else {
+          btn.className = 'mindmap-tab px-4 py-2 rounded-xl text-sm font-bold transition bg-slate-100 text-slate-600 hover:bg-slate-200';
+        }
+      });
+
+      const data = MINDMAPS_DATA[tabKey];
+      const vd = data.visualDiagram;
+
+      document.getElementById('mindmap-content').innerHTML = `
+        <div class="mb-5">
+          <h3 class="font-display font-extrabold text-lg sm:text-xl text-slate-900">${data.title}</h3>
+          <p class="text-xs sm:text-sm text-indigo-600 font-semibold mt-0.5">${data.subtitle}</p>
+        </div>
+
+        <!-- MAPINHA MENTAL VISUAL RAMIFICADO -->
+        <div class="mb-6 rounded-2xl border-2 border-indigo-100 bg-gradient-to-b from-slate-50 to-indigo-50/40 p-4 sm:p-6">
+          <div class="flex flex-col items-center">
+            <div class="px-5 py-3 rounded-2xl bg-slate-900 text-white text-center shadow-md border-2 border-indigo-400">
+              <span class="font-display font-extrabold text-sm sm:text-base tracking-wide block">${vd.centerNode}</span>
+              <span class="text-[11px] text-indigo-200 font-medium">${vd.centerSub}</span>
+            </div>
+            <div class="w-0.5 h-5 bg-indigo-300"></div>
+            <div class="hidden sm:block w-3/4 h-0.5 bg-indigo-300"></div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-3 sm:mt-0">
+            ${vd.branches.map(branch => `
+              <div class="flex flex-col items-center">
+                <div class="hidden sm:block w-0.5 h-4 bg-indigo-300"></div>
+                <div class="w-full h-full rounded-xl border-2 ${branch.color} p-3.5 shadow-sm flex flex-col justify-between">
+                  <div>
+                    <span class="inline-block text-[11px] font-extrabold px-2 py-0.5 rounded-md ${branch.badge} mb-2">
+                      ${branch.title}
+                    </span>
+                    <ul class="space-y-1.5">
+                      ${branch.nodes.map(node => `
+                        <li class="text-xs font-semibold flex items-center gap-1.5 bg-white/80 px-2.5 py-1.5 rounded-lg border border-black/5">
+                          <span class="text-indigo-500">▸</span>
+                          <span>${node}</span>
+                        </li>
+                      `).join('')}
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- CONTEÚDO MASTER APROFUNDADO -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
+          ${data.cards.map(card => `
+            <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 shadow-sm">
+              <h4 class="font-display font-bold text-base text-slate-900 mb-3 pb-2 border-b border-slate-200/80">${card.heading}</h4>
+              <ul class="space-y-2.5">
+                ${card.items.map(item => `
+                  <li class="text-xs sm:text-sm text-slate-700 bg-white p-3.5 rounded-xl border border-slate-100 leading-relaxed shadow-2xs">${item}</li>
+                `).join('')}
+              </ul>
+            </div>
+          `).join('')}
+        </div>
+
+        <!-- ALERTA DE PEGADINHA FGV -->
+        <div class="rounded-2xl bg-amber-50 border-2 border-amber-200 p-4 sm:p-5 text-amber-950 text-xs sm:text-sm leading-relaxed font-medium">
+          ${data.fgvTrap}
+        </div>
+      `;
+    }
+
+    function renderizarAtualizacoes() {
+      const statusEl = document.getElementById('updates-vip-status');
+      const listEl = document.getElementById('updates-list');
+      if (!statusEl || !listEl) return;
+
+      if (appState.isVIP) {
+        statusEl.innerHTML = `<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-100 text-emerald-800 text-xs font-bold border border-emerald-200">👑 Todos os PDFs Liberados</span>`;
+      } else {
+        statusEl.innerHTML = `<button onclick="abrirModalPaywall(false)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-bold border border-amber-300 transition">🔒 Desbloquear PDFs VIP</button>`;
+      }
+
+      listEl.innerHTML = PDF_UPDATES.map(item => {
+        const locked = item.vipOnly && !appState.isVIP;
+        return `
+          <div class="rounded-2xl border ${locked ? 'border-slate-200 bg-slate-50/80' : 'border-sky-200 bg-sky-50/30'} p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition">
+            <div class="space-y-1.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-800 text-white">${escapeHTML(item.date)}</span>
+                <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full ${item.vipOnly ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'}">
+                  ${escapeHTML(item.tag)}
+                </span>
+              </div>
+              <h3 class="font-display font-bold text-base sm:text-lg text-slate-900">${escapeHTML(item.title)}</h3>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${escapeHTML(item.description)}</p>
+            </div>
