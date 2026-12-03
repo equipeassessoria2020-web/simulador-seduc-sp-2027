@@ -432,7 +432,6 @@
     const APP_CONFIG = {
       TARGET_DATE: '2027-04-25',
       FREE_TRIAL_LIMIT: 4,
-      VIP_TOTAL_QUESTIONS: 500,
       VALID_PASSWORDS: [
         'SEDUC2027',
         'PROFESSORSP',
@@ -442,167 +441,7 @@
       KIWIFY_LINK_47: 'https://pay.kiwify.com.br/Vt7jzKr',
       KIWIFY_LINK_19_90: 'https://pay.kiwify.com.br/SEU_LINK_AQUI_19_90'
     };
-
-    // Materiais em PDF e atualizações
-    const PDF_UPDATES = [
-      {
-        id: 'pdf-01',
-        date: 'Atualização #01',
-        tag: 'NOVO • Edital & Legislação',
-        title: 'Apostila Master: Resumo Esquematizado LDB + ECA + Currículo Paulista',
-        description: 'Material em PDF com os artigos mais cobrados pela banca FGV e quadros comparativos para revisão rápida.',
-        pdfUrl: 'https://drive.google.com/SEU_LINK_DO_PDF_01_AQUI',
-        vipOnly: false
-      },
-      {
-        id: 'pdf-02',
-        date: 'Atualização #02',
-        tag: 'VIP • Simulado FGV',
-        title: 'Caderno de Questões Comentadas de Gramática Padrão FGV (2027)',
-        description: 'Coletânea comentada alternativa por alternativa sobre crase, regência, concordância e pontuação.',
-        pdfUrl: 'https://drive.google.com/SEU_LINK_DO_PDF_02_AQUI',
-        vipOnly: true
-      },
-      {
-        id: 'pdf-03',
-        date: 'Atualização #03',
-        tag: 'VIP • Educação Especial',
-        title: 'Guia Definitivo AEE e Lei Brasileira de Inclusão (Lei 13.146/15)',
-        description: 'Resumo prático sobre atendimento educacional especializado, acessibilidade e regras da LBI.',
-        pdfUrl: 'https://drive.google.com/SEU_LINK_DO_PDF_03_AQUI',
-        vipOnly: true
-      }
-    ];
-
-    // Itens do menu principal
-    const MENU_ITEMS = [
-      { id: 'curriculo_paulista', title: 'Currículo Paulista', subtitle: 'Simulado Estilo FGV', icon: '🏛️', bgClass: 'bg-teal-600 hover:bg-teal-700', badgeClass: 'bg-teal-600', type: 'question' },
-      { id: 'pcn', title: 'PCN', subtitle: 'Simulado Estilo FGV', icon: '📘', bgClass: 'bg-blue-600 hover:bg-blue-700', badgeClass: 'bg-blue-600', type: 'question' },
-      { id: 'ldb', title: 'LDB', subtitle: 'Simulado Estilo FGV', icon: '📗', bgClass: 'bg-emerald-600 hover:bg-emerald-700', badgeClass: 'bg-emerald-600', type: 'question' },
-      { id: 'eca', title: 'ECA', subtitle: 'Simulado Estilo FGV', icon: '📙', bgClass: 'bg-orange-600 hover:bg-orange-700', badgeClass: 'bg-orange-600', type: 'question' },
-      { id: 'especial', title: 'Educação Especial', subtitle: 'Simulado Estilo FGV', icon: '♿', bgClass: 'bg-purple-600 hover:bg-purple-700', badgeClass: 'bg-purple-600', type: 'question' },
-      { id: 'simulado_geral', title: 'Simulado Geral a Todas as Disciplinas', subtitle: 'Simulado Estilo FGV', icon: '🎯', bgClass: 'bg-pink-600 hover:bg-pink-700', badgeClass: 'bg-pink-600', type: 'question' },
-      { id: 'pegadinhas_fgv', title: 'Pegadinhas da Banca FGV', subtitle: 'Simulado Estilo FGV', icon: '⚠️', bgClass: 'bg-red-600 hover:bg-red-700', badgeClass: 'bg-red-600', type: 'question' },
-      { id: 'pegadinhas_pt', title: 'Pegadinhas de Língua Portuguesa', subtitle: 'Simulado Estilo FGV • Gramática', icon: '🔤', bgClass: 'bg-amber-600 hover:bg-amber-700', badgeClass: 'bg-amber-600', type: 'question' },
-      { id: 'portugues_fgv', title: 'Língua Portuguesa Modelo FGV', subtitle: 'Simulado Estilo FGV • Gramática', icon: '📝', bgClass: 'bg-cyan-600 hover:bg-cyan-700', badgeClass: 'bg-cyan-600', type: 'question' },
-      { id: 'mapa_mental', title: 'Mapa Mental do Concurso', subtitle: 'Resumos Master + Mapinhas Visuais', icon: '🗺️', bgClass: 'bg-indigo-600 hover:bg-indigo-700', badgeClass: 'bg-indigo-600', type: 'mindmap' },
-      { id: 'cronometro', title: 'Dias que Faltam para a Prova', subtitle: 'Contagem até 25/04/2027', icon: '⏳', bgClass: 'bg-slate-600 hover:bg-slate-700', badgeClass: 'bg-slate-600', type: 'countdown' },
-      { id: 'atualizacoes_pdf', title: 'Atualizações & PDFs', subtitle: 'Apostilas e Links Novos', icon: '📥', bgClass: 'bg-sky-600 hover:bg-sky-700', badgeClass: 'bg-sky-600', type: 'updates' }
-    ];
-
-    // Questões fáceis do teste gratuito
-    const EASY_TRIAL_QUESTIONS = {
-      curriculo_paulista: {
-        enunciado: "No Currículo Paulista, a proposta de Educação Integral visa:",
-        alternativas: [
-          "A) Desenvolver o estudante em suas dimensões intelectual, física, socioemocional e cultural.",
-          "B) Substituir todas as disciplinas por aulas de educação física.",
-          "C) Aplicar provas apenas no final do ensino médio.",
-          "D) Restringir o ensino aos alunos do 1º ano do ensino fundamental.",
-          "E) Excluir o Projeto de Vida das escolas estaduais."
-        ],
-        correta: 0,
-        comentario: "Gabarito: Letra A. O Currículo Paulista busca a formação integral do estudante, articulando conhecimentos, habilidades e atitudes."
-      },
-      pcn: {
-        enunciado: "Nos Parâmetros Curriculares Nacionais (PCNs), os temas transversais têm como função:",
-        alternativas: [
-          "A) Integrar questões sociais relevantes às diferentes áreas do conhecimento.",
-          "B) Substituir a gramática e a matemática no ensino fundamental.",
-          "C) Servir apenas para provas de recuperação final.",
-          "D) Aplicar-se somente ao ensino superior.",
-          "E) Criar uma carga horária extra obrigatória aos sábados."
-        ],
-        correta: 0,
-        comentario: "Gabarito: Letra A. Os temas transversais atravessam as áreas curriculares de forma contextualizada."
-      },
-      ldb: {
-        enunciado: "De acordo com a LDB (Lei nº 9.394/1996), a educação básica obrigatória e gratuita vai:",
-        alternativas: [
-          "A) Dos 0 aos 3 anos de idade.",
-          "B) Dos 4 aos 17 anos de idade.",
-          "C) Dos 6 aos 12 anos de idade.",
-          "D) Dos 10 aos 18 anos de idade.",
-          "E) Dos 5 aos 14 anos de idade."
-        ],
-        correta: 1,
-        comentario: "Gabarito: Letra B. A LDB estabelece a educação básica obrigatória e gratuita dos 4 aos 17 anos de idade."
-      },
-      eca: {
-        enunciado: "Segundo o Art. 53 do ECA (Lei nº 8.069/1990), é direito do estudante:",
-        alternativas: [
-          "A) Não ter acesso a critérios claros de avaliação.",
-          "B) Ser respeitado por seus educadores e contestar critérios avaliativos.",
-          "C) Pagar taxa escolar na rede pública estadual.",
-          "D) Ser impedido de participar de grêmio estudantil.",
-          "E) Ter matrícula negada sem justificativa legal."
-        ],
-        correta: 1,
-        comentario: "Gabarito: Letra B. O ECA assegura o respeito pelos educadores e o direito de contestar critérios avaliativos."
-      },
-      especial: {
-        enunciado: "Na educação inclusiva, o Atendimento Educacional Especializado (AEE):",
-        alternativas: [
-          "A) Complementa ou suplementa a formação do aluno, sem substituir a sala comum.",
-          "B) Substitui obrigatoriamente a matrícula na escola regular.",
-          "C) É cobrado à parte na matrícula da rede pública.",
-          "D) Atende apenas alunos com deficiência motora.",
-          "E) Dispensa adaptações pedagógicas na turma regular."
-        ],
-        correta: 0,
-        comentario: "Gabarito: Letra A. O AEE complementa ou suplementa a formação do estudante e não substitui a classe comum."
-      },
-      simulado_geral: {
-        enunciado: "Na rotina escolar, o planejamento docente alinhado às diretrizes educacionais deve:",
-        alternativas: [
-          "A) Articular objetivos de aprendizagem, acompanhamento contínuo e inclusão.",
-          "B) Ignorar o desempenho dos alunos durante o bimestre.",
-          "C) Avaliar apenas por meio de uma única prova ao final do ano.",
-          "D) Separar os alunos por nota logo no início do semestre.",
-          "E) Desconsiderar a participação da equipe escolar."
-        ],
-        correta: 0,
-        comentario: "Gabarito: Letra A. O planejamento eficaz integra aprendizagem contínua, inclusão e trabalho coletivo."
-      },
-      pegadinhas_fgv: {
-        enunciado: "Atenção à pegadinha clássica: na LDB (Lei nº 9.394/1996), a creche (0 a 3 anos) é:",
-        alternativas: [
-          "A) Parte da educação infantil, mas não é etapa obrigatória como a pré-escola.",
-          "B) Etapa obrigatória a partir de 1 ano de idade.",
-          "C) Obrigatória apenas para quem mora na capital.",
-          "D) Parte do ensino fundamental I.",
-          "E) Dispensada da organização curricular."
-        ],
-        correta: 0,
-        comentario: "Gabarito: Letra A. A educação infantil inclui creche e pré-escola, mas a obrigatoriedade vai dos 4 aos 17 anos."
-      },
-      pegadinhas_pt: {
-        enunciado: "Na gramática, em 'A professora entregou o relatório à coordenadora', ocorre crase porque:",
-        alternativas: [
-          "A) Há fusão da preposição 'a' com o artigo definido feminino 'a' antes de 'coordenadora'.",
-          "B) 'Coordenadora' é substantivo masculino.",
-          "C) Toda palavra feminina recebe crase independentemente da regência.",
-          "D) 'Relatório' exige crase no singular.",
-          "E) A crase é facultativa antes de nomes femininos comuns."
-        ],
-        correta: 0,
-        comentario: "Gabarito: Letra A. Ocorre a junção da preposição 'a' com o artigo feminino 'a' diante de 'coordenadora'."
-      },
-      portugues_fgv: {
-        enunciado: "Assinale a alternativa em que a concordância verbal está correta segundo a gramática normativa:",
-        alternativas: [
-          "A) Existem várias regras gramaticais cobradas nas provas da FGV.",
-          "B) Fazem três meses que começou o ano letivo.",
-          "C) Haviam muitos candidatos na sala.",
-          "D) Falta dois dias para a entrega das notas.",
-          "E) Sobrou poucas questões no simulado."
-        ],
-        correta: 0,
-        comentario: "Gabarito: Letra A. 'Existem' concorda no plural com 'várias regras gramaticais'. 'Fazer' (tempo) e 'haver' (existir) ficam no singular."
-      }
-    };
-
-    // Banco VIP inicial por tema (expandido automaticamente até 500 questões)
+    // Banco VIP completo com questões inéditas e variadas por tema (estilo FGV)
     const QUESTION_BANK = {
       curriculo_paulista: [
         {
@@ -616,6 +455,90 @@
           ],
           correta: 1,
           comentario: "Gabarito: Letra B. O Currículo Paulista alinha-se à BNCC e integra conhecimentos, habilidades, atitudes e valores (incluindo dimensões socioemocionais e Projeto de Vida) ao longo de toda a formação."
+        },
+        {
+          enunciado: "No Currículo Paulista, a expressão 'Educação Integral' refere-se fundamentalmente:",
+          alternativas: [
+            "A) Exclusivamente à ampliação da carga horária diária para sete horas em todas as escolas da rede.",
+            "B) À formação humana que articula as dimensões intelectual, física, socioemocional e cultural do estudante.",
+            "C) À substituição dos componentes curriculares tradicionais por oficinas optativas de esportes.",
+            "D) Ao atendimento restrito aos estudantes que apresentam altas habilidades ou superdotação.",
+            "E) À aplicação de avaliações externas bimestrais como único critério de promoção escolar."
+          ],
+          correta: 1,
+          comentario: "Gabarito: Letra B. Educação Integral no Currículo Paulista diz respeito ao desenvolvimento pleno do sujeito em suas múltiplas dimensões, independentemente da jornada escolar."
+        },
+        {
+          enunciado: "No Ensino Médio da rede estadual paulista, conforme o Currículo Paulista, o componente curricular 'Projeto de Vida' tem como finalidade central:",
+          alternativas: [
+            "A) Preparar exclusivamente para exames vestibulares de carreiras da área de exatas.",
+            "B) Apoiar o estudante no autoconhecimento e na construção de metas pessoais, cidadãs e profissionais.",
+            "C) Substituir a Formação Geral Básica a partir da 2ª série do Ensino Médio.",
+            "D) Definir previamente a profissão que o aluno deverá seguir após a conclusão da etapa.",
+            "E) Avaliar o comportamento disciplinar da turma por meio de notas eliminatórias."
+          ],
+          correta: 1,
+          comentario: "Gabarito: Letra B. O Projeto de Vida é eixo central do Currículo Paulista para o protagonismo juvenil, articulando autoconhecimento, cidadania e mundo do trabalho."
+        },
+        {
+          enunciado: "Sobre as cinco macrocompetências socioemocionais destacadas no Currículo Paulista (autogestão, engajamento com os outros, amabilidade, resiliência emocional e abertura ao novo), assinale a afirmativa correta:",
+          alternativas: [
+            "A) São traços fixos de personalidade que não podem ser desenvolvidos no ambiente escolar.",
+            "B) Devem ser trabalhadas de forma intencional nas situações de aprendizagem, articuladas às habilidades cognitivas.",
+            "C) Devem ser avaliadas por meio de provas escritas individuais com atribuição de nota de zero a dez.",
+            "D) São de responsabilidade exclusiva do professor orientador de convivência.",
+            "E) Aplicam-se apenas aos anos iniciais do Ensino Fundamental."
+          ],
+          correta: 1,
+          comentario: "Gabarito: Letra B. No Currículo Paulista, as competências socioemocionais são maleáveis e desenvolvidas intencionalmente no cotidiano pedagógico."
+        },
+        {
+          enunciado: "Em relação à recuperação das aprendizagens, o Currículo Paulista estabelece que a ação docente deve:",
+          alternativas: [
+            "A) Concentrar-se apenas na última semana de dezembro, após o fechamento das médias finais.",
+            "B) Ocorrer de forma contínua e processual, a partir de avaliações diagnósticas que identifiquem defasagens.",
+            "C) Ser aplicada somente aos estudantes com frequência inferior a 75%.",
+            "D) Repetir exatamente os mesmos exercícios aplicados na prova bimestral anterior.",
+            "E) Aguardar a solicitação formal dos responsáveis legais para iniciar o reforço."
+          ],
+          correta: 1,
+          comentario: "Gabarito: Letra B. A avaliação formativa no Currículo Paulista orienta o replanejamento e a recuperação contínua logo que a dificuldade surge."
+        },
+        {
+          enunciado: "No Currículo Paulista, a transição entre a Educação Infantil e os Anos Iniciais do Ensino Fundamental exige que a escola:",
+          alternativas: [
+            "A) Abandone imediatamente qualquer prática lúdica logo no primeiro dia do 1º ano.",
+            "B) Garanta acolhimento e continuidade das aprendizagens, respeitando as especificidades da infância e o processo de alfabetização.",
+            "C) Aplique provas classificatórias para separar os alunos já alfabetizados dos não alfabetizados.",
+            "D) Reduza o tempo de interação entre pares para priorizar cópias extensas.",
+            "E) Exija que todas as crianças ingressem no 1º ano dominando a leitura fluente."
+          ],
+          correta: 1,
+          comentario: "Gabarito: Letra B. O Currículo Paulista enfatiza a articulação entre etapas para evitar rupturas bruscas e assegurar a progressão das aprendizagens."
+        },
+        {
+          enunciado: "A Aula de Trabalho Pedagógico Coletivo (ATPC), no contexto de implementação do Currículo Paulista, configura-se como espaço privilegiado para:",
+          alternativas: [
+            "A) Preenchimento individual de formulários administrativos sem troca entre docentes.",
+            "B) Formação continuada em serviço, reflexão sobre a prática e planejamento interdisciplinar.",
+            "C) Atendimento exclusivo de ocorrências disciplinares com pais e responsáveis.",
+            "D) Substituição de aulas vagas de docentes ausentes na unidade escolar.",
+            "E) Aplicação de provas de recuperação paralela aos estudantes."
+          ],
+          correta: 1,
+          comentario: "Gabarito: Letra B. O ATPC fortalece o trabalho colaborativo, a análise de resultados de aprendizagem e o alinhamento curricular da equipe."
+        },
+        {
+          enunciado: "Quanto ao compromisso com a equidade previsto no Currículo Paulista, assinale a conduta pedagógica coerente com o documento:",
+          alternativas: [
+            "A) Oferecer exatamente a mesma estratégia de ensino a todos, desconsiderando ritmos e necessidades distintas.",
+            "B) Reconhecer as desigualdades educacionais e diversificar metodologias para que todos alcancem os direitos de aprendizagem.",
+            "C) Diminuir as expectativas de aprendizagem para turmas de regiões periféricas.",
+            "D) Priorizar apenas os estudantes que demonstram facilidade inicial nos componentes curriculares.",
+            "E) Segregar estudantes com dificuldades de aprendizagem em salas separadas permanentemente."
+          ],
+          correta: 1,
+          comentario: "Gabarito: Letra B. Equidade significa tratar desigualmente os desiguais na medida de suas necessidades para garantir o direito comum de aprender."
         }
       ],
       pcn: [
@@ -630,6 +553,66 @@
           ],
           correta: 1,
           comentario: "Gabarito: Letra B. A transversalidade pressupõe tratar questões sociais relevantes dentro das áreas curriculares existentes, sem criar novas disciplinas."
+        },
+        {
+          enunciado: "Nos Parâmetros Curriculares Nacionais (PCNs), os conteúdos escolares são organizados em três dimensões interdependentes:",
+          alternativas: [
+            "A) Conceituais, procedimentais e atitudinais.",
+            "B) Teóricos, laboratoriais e esportivos.",
+            "C) Obrigatórios, facultativos e extracurriculares.",
+            "D) Cognitivos, financeiros e administrativos.",
+            "E) Locais, regionais e internacionais."
+          ],
+          correta: 0,
+          comentario: "Gabarito: Letra A. Os PCNs estruturam os conteúdos em o que se deve saber (conceituais), saber fazer (procedimentais) e saber ser/conviver (atitudinais)."
+        },
+        {
+          enunciado: "De acordo com os PCNs, a avaliação da aprendizagem deve ser compreendida como:",
+          alternativas: [
+            "A) Um instrumento estático de seleção e punição ao final de cada bimestre.",
+            "B) Um processo contínuo que fornece informações tanto sobre o avanço do aluno quanto sobre a eficácia do ensino do professor.",
+            "C) Uma atividade restrita à aplicação de testes objetivos padronizados.",
+            "D) Um procedimento desnecessário nos anos iniciais do Ensino Fundamental.",
+            "E) Responsabilidade exclusiva da equipe gestora da escola."
+          ],
+          correta: 1,
+          comentario: "Gabarito: Letra B. Para os PCNs, a avaliação orienta a intervenção pedagógica e permite ao docente ajustar suas estratégias de ensino."
+        },
+        {
+          enunciado: "Entre os Temas Transversais clássicos propostos nos PCNs para o Ensino Fundamental, encontram-se:",
+          alternativas: [
+            "A) Ética, Pluralidade Cultural, Meio Ambiente, Saúde e Orientação Sexual.",
+            "B) Contabilidade Pública, Direito Tributário e Economia Doméstica.",
+            "C) Robótica Industrial, Programação Avançada e Cálculo Diferencial.",
+            "D) Administração Escolar, Arquivologia e Legislação Trabalhista.",
+            "E) Geopolítica Militar, Astronomia e Engenharia Civil."
+          ],
+          correta: 0,
+          comentario: "Gabarito: Letra A. Os temas transversais dos PCNs tratam de urgências sociais ligadas à cidadania: Ética, Saúde, Meio Ambiente, Pluralidade Cultural, Orientação Sexual e Trabalho e Consumo."
+        },
+        {
+          enunciado: "Sobre a natureza dos Parâmetros Curriculares Nacionais (PCNs), é correto afirmar que eles foram concebidos como:",
+          alternativas: [
+            "A) Um currículo rígido e obrigatório que anula a autonomia das escolas.",
+            "B) Um referencial flexível de apoio à elaboração das propostas curriculares dos estados, municípios e escolas.",
+            "C) Uma lei federal com sanções penais para professores que não seguirem sua sequência.",
+            "D) Um manual exclusivo para escolas privadas de ensino bilíngue.",
+            "E) Um guia de compras de livros didáticos sem relação com a prática em sala."
+          ],
+          correta: 1,
+          comentario: "Gabarito: Letra B. Os PCNs funcionaram como referenciais abertos e flexíveis para subsidiar a construção dos currículos locais."
+        },
+        {
+          enunciado: "Nos PCNs de Língua Portuguesa, a unidade básica de ensino e aprendizagem da língua é:",
+          alternativas: [
+            "A) A palavra isolada fora de contexto.",
+            "B) A sílaba e a classificação morfológica mecânica.",
+            "C) O texto, articulado às práticas sociais de escuta, leitura, produção escrita e análise linguística.",
+            "D) A memorização de listas de exceções ortográficas.",
+            "E) A cópia de frases soltas da gramática tradicional."
+          ],
+          correta: 2,
+          comentario: "Gabarito: Letra C. Os PCNs consolidaram o texto (em diversos gêneros discursivos) como eixo central do ensino de Língua Portuguesa."
         }
       ],
       ldb: [
@@ -644,6 +627,90 @@
           ],
           correta: 1,
           comentario: "Gabarito: Letra B. O Art. 13 da LDB estabelece entre as incumbências do docente participar da proposta pedagógica e criar estratégias de recuperação para alunos com menor rendimento."
+        },
+        {
+          enunciado: "Nos termos do Art. 24 da LDB (Lei nº 9.394/1996), a carga horária mínima anual e os dias de efetivo trabalho escolar para o Ensino Fundamental e o Ensino Médio são, respectivamente:",
+          alternativas: [
+            "A) 600 horas e 180 dias letivos.",
+            "B) 800 horas e 200 dias letivos, excluído o tempo reservado aos exames finais, quando houver.",
+            "C) 1.000 horas e 220 dias letivos, incluído o período de exames finais.",
+            "D) 720 horas e 190 dias letivos.",
+            "E) 900 horas e 210 dias letivos."
+          ],
+          correta: 1,
+          comentario: "Gabarito: Letra B. O Art. 24, I, fixa o mínimo de 800 horas distribuídas por um mínimo de 200 dias de efetivo trabalho escolar, excluído o tempo reservado aos exames finais."
+        },
+        {
+          enunciado: "De acordo com o Art. 12 da LDB, os estabelecimentos de ensino têm a incumbência de notificar ao Conselho Tutelar do Município a relação dos alunos que apresentem quantidade de faltas acima de:",
+          alternativas: [
+            "A) 10% do percentual permitido em lei.",
+            "B) 25% do total de aulas dadas no bimestre.",
+            "C) 30% do percentual permitido em lei.",
+            "D) 50% do total de dias letivos anuais.",
+            "E) 5% das aulas semanais."
+          ],
+          correta: 2,
+          comentario: "Gabarito: Letra C. Atenção ao detalhe literal do Art. 12, VIII da LDB: acima de 30% do percentual permitido em lei (como o limite de faltas é 25%, 30% disso equivale a 7,5% de faltas)."
+        },
+        {
+          enunciado: "Sobre o ensino da História e Cultura Afro-Brasileira e Indígena previsto no Art. 26-A da LDB, assinale a alternativa correta:",
+          alternativas: [
+            "A) É facultativo nas escolas privadas e obrigatório apenas nas escolas públicas.",
+            "B) É obrigatório nos estabelecimentos de Ensino Fundamental e de Ensino Médio, públicos e privados, devendo ser ministrado no âmbito de todo o currículo escolar.",
+            "C) Deve ser ofertado apenas em datas comemorativas, como o mês de novembro.",
+            "D) Constitui uma disciplina isolada ministrada somente na 3ª série do Ensino Médio.",
+            "E) Aplica-se exclusivamente às regiões Norte e Nordeste do país."
+          ],
+          correta: 1,
+          comentario: "Gabarito: Letra B. O Art. 26-A torna obrigatório o estudo da história e cultura afro-brasileira e indígena em toda a educação básica pública e privada, em especial nas áreas de Educação Artística, Literatura e História."
+        },
+        {
+          enunciado: "Conforme o Art. 33 da LDB, o Ensino Religioso nas escolas públicas de Ensino Fundamental é:",
+          alternativas: [
+            "A) De matrícula obrigatória para todos os alunos e de oferta facultativa pela escola.",
+            "B) De matrícula facultativa para o aluno, constituindo disciplina dos horários normais das escolas públicas de Ensino Fundamental.",
+            "C) Ministrado exclusivamente por representantes de uma única confissão religiosa.",
+            "D) Vedado nas escolas públicas estaduais e municipais.",
+            "E) Obrigatório tanto para a oferta da escola quanto para a frequência do estudante."
+          ],
+          correta: 1,
+          comentario: "Gabarito: Letra B. A escola pública deve ofertar nos horários normais, mas a matrícula é facultativa para o estudante, assegurado o respeito à diversidade cultural religiosa."
+        },
+        {
+          enunciado: "Segundo o Art. 14 da LDB, os sistemas de ensino definirão as normas da gestão democrática do ensino público na educação básica de acordo com as suas peculiaridades e conforme os seguintes princípios:",
+          alternativas: [
+            "A) Centralização das decisões pedagógicas na secretaria estadual e escolha de diretores apenas por indicação política.",
+            "B) Participação dos profissionais da educação na elaboração do projeto pedagógico da escola e participação das comunidades escolar e local em conselhos escolares ou equivalentes.",
+            "C) Exclusão dos estudantes das decisões escolares e sigilo sobre o uso dos recursos financeiros.",
+            "D) Autonomia financeira absoluta sem prestação de contas ao poder público.",
+            "E) Participação restrita aos docentes efetivos com mais de dez anos de magistério."
+          ],
+          correta: 1,
+          comentario: "Gabarito: Letra B. Os dois pilares clássicos do Art. 14 da LDB são a participação dos profissionais na proposta pedagógica e a participação das comunidades em conselhos escolares."
+        },
+        {
+          enunciado: "De acordo com o Art. 31 da LDB, na Educação Infantil, a avaliação e o controle de frequência seguem as seguintes regras:",
+          alternativas: [
+            "A) Avaliação mediante provas bimestrais para promoção ao Ensino Fundamental e frequência mínima de 75%.",
+            "B) Avaliação mediante acompanhamento e registro do desenvolvimento das crianças, sem o objetivo de promoção, e exigência de frequência mínima de 60% do total de horas na pré-escola.",
+            "C) Frequência mínima de 80% na creche e retenção obrigatória na pré-escola em caso de baixo rendimento.",
+            "D) Dispensa de qualquer registro pedagógico e frequência livre.",
+            "E) Avaliação por notas numéricas e frequência mínima de 75% desde os 2 anos de idade."
+          ],
+          correta: 1,
+          comentario: "Gabarito: Letra B. Na Educação Infantil não há retenção/promoção, e na pré-escola exige-se frequência mínima de 60% (diferente dos 75% do EF e EM)."
+        },
+        {
+          enunciado: "No que diz respeito à Educação de Jovens e Adultos (EJA), o Art. 38 da LDB estabelece que os exames supletivos realizar-se-ão no nível de conclusão:",
+          alternativas: [
+            "A) Do Ensino Fundamental, para os maiores de quinze anos, e do Ensino Médio, para os maiores de dezoito anos.",
+            "B) Do Ensino Fundamental, para os maiores de quatorze anos, e do Ensino Médio, para os maiores de dezesseis anos.",
+            "C) Do Ensino Fundamental, para os maiores de dezoito anos, e do Ensino Médio, para os maiores de vinte e um anos.",
+            "D) Apenas do Ensino Médio, a partir dos dezessete anos.",
+            "E) Do Ensino Fundamental e Médio, ambos a partir dos dezesseis anos."
+          ],
+          correta: 0,
+          comentario: "Gabarito: Letra A. Literalidade do Art. 38, § 1º da LDB: maiores de 15 anos para o Ensino Fundamental e maiores de 18 anos para o Ensino Médio."
         }
       ],
       eca: [
@@ -658,6 +725,66 @@
           ],
           correta: 1,
           comentario: "Gabarito: Letra B. Literalidade do Art. 56 do ECA sobre a comunicação obrigatória ao Conselho Tutelar."
+        },
+        {
+          enunciado: "Para os efeitos do Estatuto da Criança e do Adolescente (Art. 2º da Lei nº 8.069/1990), considera-se criança e adolescente, respectivamente:",
+          alternativas: [
+            "A) A pessoa até quatorze anos de idade incompletos, e aquela entre quatorze e vinte e um anos.",
+            "B) A pessoa até doze anos de idade incompletos, e aquela entre doze e dezoito anos de idade.",
+            "C) A pessoa até dez anos de idade completos, e aquela entre onze e dezessete anos.",
+            "D) A pessoa até doze anos de idade completos, e aquela entre treze e dezenove anos.",
+            "E) A pessoa até onze anos de idade, e aquela entre doze e dezesseis anos."
+          ],
+          correta: 1,
+          comentario: "Gabarito: Letra B. O Art. 2º do ECA define: criança até 12 anos incompletos; adolescente entre 12 e 18 anos de idade."
+        },
+        {
+          enunciado: "Segundo o Art. 53 do ECA, além do acesso e permanência na escola, são direitos expressamente assegurados à criança e ao adolescente:",
+          alternativas: [
+            "A) Escolher livremente os professores de sua turma e dispensar avaliações escritas.",
+            "B) Direito de organização e participação em entidades estudantis e acesso à escola pública e gratuita próxima de sua residência.",
+            "C) Matrícula automática em escolas privadas custeadas pelo Conselho Tutelar.",
+            "D) Direito de ausentar-se das aulas sem justificativa sempre que houver atividade cultural externa.",
+            "E) Isenção de cumprimento do regimento escolar."
+          ],
+          correta: 1,
+          comentario: "Gabarito: Letra B. O Art. 53 garante organização em grêmios/entidades estudantis e vaga em escola pública e gratuita próxima à residência."
+        },
+        {
+          enunciado: "De acordo com o Art. 245 do ECA, deixar o médico, professor ou responsável por estabelecimento de atenção à saúde e de ensino fundamental, pré-escola ou creche, de comunicar à autoridade competente os casos de que tenha conhecimento, envolvendo suspeita ou confirmação de maus-tratos contra criança ou adolescente, configura:",
+          alternativas: [
+            "A) Mera irregularidade pedagógica sem previsão de penalidade legal.",
+            "B) Infração administrativa sujeita a pena de multa de três a vinte salários de referência, aplicando-se o dobro em caso de reincidência.",
+            "C) Crime inafiançável punido com reclusão de dez anos.",
+            "D) Conduta tolerada caso a família peça sigilo ao professor.",
+            "E) Infração exclusiva do diretor da escola, isentando o professor que soube do fato."
+          ],
+          correta: 1,
+          comentario: "Gabarito: Letra B. O Art. 245 tipifica a omissão na comunicação de suspeita ou confirmação de maus-tratos como infração administrativa punida com multa."
+        },
+        {
+          enunciado: "Conforme o Art. 54 do ECA, é dever do Estado assegurar à criança e ao adolescente:",
+          alternativas: [
+            "A) Atendimento em creche e pré-escola às crianças de zero a cinco anos de idade.",
+            "B) Atendimento em creche apenas para filhos de trabalhadores formais.",
+            "C) Ensino noturno regular exclusivo para menores de doze anos.",
+            "D) Atendimento educacional especializado somente em instituições filantrópicas privadas.",
+            "E) Transporte escolar gratuito apenas para estudantes do ensino superior."
+          ],
+          correta: 0,
+          comentario: "Gabarito: Letra A. O Art. 54, IV do ECA assegura o atendimento em creche e pré-escola às crianças de zero a cinco anos de idade."
+        },
+        {
+          enunciado: "Segundo o Art. 18-A do ECA, a criança e o adolescente têm o direito de ser educados e cuidados sem o uso de castigo físico ou de tratamento cruel ou degradante. Considera-se tratamento cruel ou degradante a conduta que:",
+          alternativas: [
+            "A) Exija a realização de tarefas escolares no prazo estipulado.",
+            "B) Humilhe, ameace gravemente ou ridicularize a criança ou o adolescente.",
+            "C) Comunique aos pais o baixo rendimento do aluno.",
+            "D) Oriente o estudante sobre regras de convivência na sala de aula.",
+            "E) Encaminhe o estudante para atendimento psicopedagógico."
+          ],
+          correta: 1,
+          comentario: "Gabarito: Letra B. O Art. 18-A, parágrafo único, II define tratamento cruel ou degradante como a conduta que humilhe, ameace gravemente ou ridicularize."
         }
       ],
       especial: [
@@ -672,6 +799,66 @@
           ],
           correta: 1,
           comentario: "Gabarito: Letra B. O AEE complementa ou suplementa a formação escolar regular e não substitui o ensino comum."
+        },
+        {
+          enunciado: "De acordo com a Política Nacional de Educação Especial na Perspectiva da Educação Inclusiva e a Resolução CNE/CEB nº 4/2009, o público-alvo do Atendimento Educacional Especializado (PAEE) é composto por estudantes com:",
+          alternativas: [
+            "A) Deficiência, transtornos globais do desenvolvimento (incluindo TEA) e altas habilidades/superdotação.",
+            "B) Dificuldade transitória de leitura, dislexia leve e indisciplina escolar.",
+            "C) Apenas deficiência física e deficiência auditiva.",
+            "D) Defasagem idade-série decorrente de reprovações anteriores.",
+            "E) Transtorno de déficit de atenção sem laudo médico."
+          ],
+          correta: 0,
+          comentario: "Gabarito: Letra A. O público-alvo da Educação Especial compreende pessoas com deficiência, TEA (transtornos globais do desenvolvimento) e altas habilidades/superdotação."
+        },
+        {
+          enunciado: "Segundo a Lei Brasileira de Inclusão (Lei nº 13.146/2015), entende-se por 'Desenho Universal':",
+          alternativas: [
+            "A) A criação de escolas especiais separadas para cada tipo de deficiência.",
+            "B) A concepção de produtos, ambientes, programas e serviços a serem usados por todas as pessoas, sem necessidade de adaptação ou de projeto específico.",
+            "C) O uso exclusivo de materiais impressos em fonte ampliada para toda a turma.",
+            "D) A dispensa de avaliações para estudantes com deficiência intelectual.",
+            "E) Um currículo reduzido com menos disciplinas para alunos incluídos."
+          ],
+          correta: 1,
+          comentario: "Gabarito: Letra B. Literalidade do Art. 3º, II da Lei 13.146/2015: concepção acessível a todas as pessoas desde a origem."
+        },
+        {
+          enunciado: "De acordo com a Lei nº 12.764/2012 (Política Nacional de Proteção dos Direitos da Pessoa com Transtorno do Espectro Autista), a pessoa com TEA:",
+          alternativas: [
+            "A) Não é considerada pessoa com deficiência para efeitos legais.",
+            "B) É considerada pessoa com deficiência para todos os efeitos legais, tendo direito a acompanhante especializado em casos de comprovada necessidade.",
+            "C) Deve ser matriculada obrigatoriamente em classes especiais segregadas.",
+            "D) Pode ter sua matrícula recusada caso a escola não possua sala de recursos.",
+            "E) Não tem direito ao Atendimento Educacional Especializado no contraturno."
+          ],
+          correta: 1,
+          comentario: "Gabarito: Letra B. A Lei Berenice Piana equipara a pessoa com TEA à pessoa com deficiência e garante acompanhante especializado quando comprovada a necessidade."
+        },
+        {
+          enunciado: "Sobre o Plano de Atendimento Educacional Especializado (Plano de AEE), assinale a afirmativa correta:",
+          alternativas: [
+            "A) É elaborado exclusivamente pelo médico neurologista do estudante.",
+            "B) É elaborado pelo professor do AEE em articulação com os professores da sala comum, a família e o próprio estudante, identificando barreiras e recursos de acessibilidade.",
+            "C) Substitui o plano de ensino da turma regular.",
+            "D) Tem como objetivo preparar o estudante para realizar provas em casa sem frequentar a escola.",
+            "E) É idêntico para todos os estudantes com deficiência matriculados na unidade escolar."
+          ],
+          correta: 1,
+          comentario: "Gabarito: Letra B. O Plano de AEE é individualizado, focado na eliminação de barreiras e construído colaborativamente na escola."
+        },
+        {
+          enunciado: "Nos termos do Art. 28 da Lei Brasileira de Inclusão (Lei nº 13.146/2015), incumbe ao poder público assegurar, criar, desenvolver, implementar, incentivar, acompanhar e avaliar:",
+          alternativas: [
+            "A) Sistema educacional inclusivo em todos os níveis e modalidades, bem como o aprendizado ao longo de toda a vida.",
+            "B) Cobrança diferenciada de mensalidade nas instituições privadas para custear intérprete de Libras.",
+            "C) Terminalidade específica automática no 5º ano do Ensino Fundamental para todos os alunos com deficiência.",
+            "D) Substituição do ensino de Libras pelo ensino exclusivo de língua estrangeira.",
+            "E) Restrição do acesso ao Ensino Superior para estudantes com deficiência intelectual."
+          ],
+          correta: 0,
+          comentario: "Gabarito: Letra A. O Art. 28, I da LBI garante sistema educacional inclusivo em todos os níveis e aprendizado ao longo de toda a vida."
         }
       ],
       simulado_geral: [
@@ -686,6 +873,66 @@
           ],
           correta: 0,
           comentario: "Gabarito: Letra A. Combina a busca ativa e comunicação ao Conselho Tutelar (ECA) com estratégias contínuas de recuperação (LDB e Currículo Paulista)."
+        },
+        {
+          enunciado: "Uma professora do Ensino Médio estadual planeja uma sequência didática interdisciplinar sobre mudanças climáticas e cidadania. Considerando o Currículo Paulista e a LDB, essa prática:",
+          alternativas: [
+            "A) Contraria a base nacional por misturar diferentes áreas do conhecimento.",
+            "B) Favorece a contextualização, o pensamento crítico e a articulação entre formação geral básica e protagonismo estudantil.",
+            "C) Só pode ser realizada se houver autorização prévia do Conselho Tutelar.",
+            "D) Dispensa qualquer registro de avaliação das aprendizagens dos estudantes.",
+            "E) Deve ser aplicada apenas aos alunos que já atingiram média acima de 8,0."
+          ],
+          correta: 1,
+          comentario: "Gabarito: Letra B. A interdisciplinaridade e a contextualização são princípios estruturantes da LDB e do Currículo Paulista."
+        },
+        {
+          enunciado: "Ao receber um estudante com deficiência auditiva usuário de Libras na sala comum, a equipe escolar da rede estadual deve:",
+          alternativas: [
+            "A) Solicitar que a família contrate e pague um tradutor intérprete de Libras.",
+            "B) Garantir acessibilidade comunicacional, oferta de tradutor e intérprete de Libras e atendimento no AEE em articulação com o professor regente.",
+            "C) Dispensar o estudante das atividades em grupo para evitar dificuldades de comunicação.",
+            "D) Transferir o aluno para uma escola exclusivamente voltada a surdos sem consulta à família.",
+            "E) Avaliar o estudante apenas por meio de ditados orais."
+          ],
+          correta: 1,
+          comentario: "Gabarito: Letra B. A LBI e a LDB asseguram acessibilidade linguística, tradutor/intérprete e AEE gratuito na rede pública."
+        },
+        {
+          enunciado: "Durante uma reunião pedagógica, discute-se o papel do Projeto Político-Pedagógico (PPP) da escola. À luz da gestão democrática prevista na LDB e no Currículo Paulista, o PPP:",
+          alternativas: [
+            "A) É um documento burocrático copiado anualmente apenas para arquivo na diretoria de ensino.",
+            "B) Expressa a identidade da escola, devendo ser construído coletivamente com docentes, gestores, funcionários, estudantes e famílias.",
+            "C) Deve ser elaborado exclusivamente pelo diretor, sem interferência dos professores.",
+            "D) Não pode sofrer alterações ao longo do ano letivo, mesmo diante de novas demandas da comunidade.",
+            "E) Substitui a legislação educacional nacional e estadual."
+          ],
+          correta: 1,
+          comentario: "Gabarito: Letra B. O PPP materializa a autonomia e a gestão democrática da unidade escolar."
+        },
+        {
+          enunciado: "Em relação ao uso da norma culta em comunicados oficiais da escola aos responsáveis, assinale a frase redigida corretamente:",
+          alternativas: [
+            "A) Fazem duas semanas que iniciamos o projeto de leitura na biblioteca.",
+            "B) Haviam muitos pais interessados na reunião do conselho de escola.",
+            "C) Comunicamos aos senhores responsáveis que haverá plantão pedagógico nesta sexta-feira.",
+            "D) A direção pediu para os alunos comparecerem à escola de segunda à sexta.",
+            "E) Entregamos à cada família o boletim de acompanhamento bimestral."
+          ],
+          correta: 2,
+          comentario: "Gabarito: Letra C. 'Haverá' (no sentido de existir) fica corretamente no singular; 'comunicar algo a alguém' está com regência e concordância perfeitas."
+        },
+        {
+          enunciado: "Quando um docente identifica sinais de violência doméstica contra um aluno do 6º ano, a medida legal imediata prevista no ECA é:",
+          alternativas: [
+            "A) Confrontar o suposto agressor na porta da escola antes de qualquer registro.",
+            "B) Comunicar o caso à direção e ao Conselho Tutelar, preservando o sigilo e a integridade da criança ou adolescente.",
+            "C) Aguardar o final do semestre para verificar se os sinais desaparecem.",
+            "D) Divulgar o ocorrido no grupo de mensagens da turma para alertar os colegas.",
+            "E) Suspender o aluno das aulas até que a situação familiar se resolva."
+          ],
+          correta: 1,
+          comentario: "Gabarito: Letra B. O Art. 56 e o Art. 245 do ECA impõem a comunicação imediata ao Conselho Tutelar diante de suspeita ou confirmação de maus-tratos."
         }
       ],
       pegadinhas_fgv: [
@@ -700,6 +947,66 @@
           ],
           correta: 1,
           comentario: "Gabarito: Letra B. Pegadinha clássica: creche não é obrigatória (obrigatoriedade vai dos 4 aos 17 anos); ensino religioso é facultativo; carga horária mínima é de 800 horas; frequência mínima é de 75%."
+        },
+        {
+          enunciado: "Cuidado com a troca de prazos e percentuais típica da FGV! Segundo o Art. 12 da LDB, a escola deve notificar ao Conselho Tutelar a relação dos alunos que apresentem quantidade de faltas acima de:",
+          alternativas: [
+            "A) 25% do total de dias letivos anuais.",
+            "B) 30% do percentual permitido em lei.",
+            "C) 50% do percentual permitido em lei.",
+            "D) 75% das horas letivas do bimestre.",
+            "E) 15% do total de aulas previstas."
+          ],
+          correta: 1,
+          comentario: "Gabarito: Letra B. A FGV adora confundir o candidato colocando 25% ou 50%. O texto da LDB (alterado pela Lei 13.803/2019) diz 'acima de 30% do percentual permitido em lei'."
+        },
+        {
+          enunciado: "Pegadinha sobre o ECA (Art. 56): compare as obrigações do dirigente de estabelecimento de ensino fundamental ao comunicar o Conselho Tutelar e assinale a única afirmação exata:",
+          alternativas: [
+            "A) Deve esgotar os recursos escolares antes de comunicar casos de maus-tratos envolvendo alunos.",
+            "B) Deve comunicar imediatamente casos de maus-tratos; já para reiteração de faltas injustificadas e evasão escolar, a comunicação ocorre após esgotados os recursos escolares.",
+            "C) Só pode comunicar evasão escolar após dois anos consecutivos de reprovação.",
+            "D) Não precisa comunicar elevados níveis de repetência, apenas faltas injustificadas.",
+            "E) Deve comunicar maus-tratos apenas quando houver boletim de ocorrência policial prévio."
+          ],
+          correta: 1,
+          comentario: "Gabarito: Letra B. Pegadinha recorrente da FGV: 'esgotados os recursos escolares' aplica-se às faltas/evasão, nunca aos maus-tratos (que exigem comunicação imediata)."
+        },
+        {
+          enunciado: "Sobre o Atendimento Educacional Especializado (AEE), a FGV frequentemente insere termos restritivos para induzir ao erro. Assinale a alternativa correta:",
+          alternativas: [
+            "A) O AEE substitui a escolarização na classe comum para alunos com deficiência intelectual severa.",
+            "B) O AEE tem como função complementar ou suplementar a formação do aluno, não sendo substitutivo à escolarização em classe comum.",
+            "C) O AEE deve ocorrer obrigatoriamente no mesmo turno da aula regular para evitar deslocamento do estudante.",
+            "D) O AEE atende exclusivamente estudantes que apresentem laudo médico psiquiátrico.",
+            "E) O AEE dispensa a articulação com o professor da sala comum."
+          ],
+          correta: 1,
+          comentario: "Gabarito: Letra B. Palavras-chave da FGV: o AEE 'complementa ou suplementa' (nunca substitui) e ocorre preferencialmente (não obrigatoriamente) no contraturno."
+        },
+        {
+          enunciado: "Atenção à pegadinha da FGV sobre a Educação Infantil na LDB (Art. 31): sobre frequência mínima e avaliação nessa etapa, é correto afirmar que:",
+          alternativas: [
+            "A) Exige-se frequência mínima de 75% tanto na creche quanto na pré-escola.",
+            "B) Exige-se frequência mínima de 60% do total de horas na pré-escola, e a avaliação não tem objetivo de promoção, mesmo para o acesso ao Ensino Fundamental.",
+            "C) A pré-escola exige 60% de frequência e aplica exame final para liberar a matrícula no 1º ano.",
+            "D) A creche exige 60% de frequência obrigatória para manutenção da vaga.",
+            "E) A expedição de documentação que permita atestar os processos de desenvolvimento da criança é facultativa."
+          ],
+          correta: 1,
+          comentario: "Gabarito: Letra B. Frequência mínima de 60% aplica-se à pré-escola (etapa obrigatória dos 4 aos 5 anos), sem objetivo de promoção."
+        },
+        {
+          enunciado: "Pegadinha sobre o Currículo Paulista: muitas questões afirmam que a Educação Integral exige ampliação de jornada. Sobre esse tema, assinale a opção correta:",
+          alternativas: [
+            "A) Educação Integral e Escola de Tempo Integral são expressões sinônimas na legislação.",
+            "B) A Educação Integral visa o desenvolvimento do estudante em todas as suas dimensões (intelectual, física, socioemocional e cultural), independentemente da duração da jornada diária.",
+            "C) Escolas de turno parcial estão dispensadas de promover a Educação Integral.",
+            "D) O foco da Educação Integral é exclusivamente o aumento da carga horária de Matemática e Português.",
+            "E) As competências socioemocionais substituem os objetivos de aprendizagem das disciplinas."
+          ],
+          correta: 1,
+          comentario: "Gabarito: Letra B. A FGV costuma confundir Educação Integral (concepção formativa) com Tempo Integral (extensão da jornada)."
         }
       ],
       pegadinhas_pt: [
@@ -726,6 +1033,66 @@
           ],
           correta: 2,
           comentario: "Gabarito: Letra C. 'Implicar' no sentido de 'acarretar, ter como consequência' é transitivo direto ('implica sérias mudanças'). 'Assistir' (presenciar) e 'obedecer' pedem 'a'; 'preferir' pede 'a' e não 'do que'."
+        },
+        {
+          enunciado: "Pegadinha clássica de crase da FGV envolvendo paralelismo sintático: assinale a frase em que o acento grave está empregado corretamente:",
+          alternativas: [
+            "A) O curso será realizado de segunda à sexta-feira.",
+            "B) O curso será realizado da segunda à sexta-feira.",
+            "C) O atendimento ocorre de 8h às 17h.",
+            "D) O evento ocorrerá das 8h a 17h.",
+            "E) A reunião foi adiada para à próxima semana."
+          ],
+          correta: 1,
+          comentario: "Gabarito: Letra B. Pelo paralelismo: 'de segunda a sexta' (sem artigo nos dois) ou 'da segunda à sexta' (com artigo nos dois: de+a ... a+a)."
+        },
+        {
+          enunciado: "A FGV costuma cobrar a distinção semântica e sintática entre conjunções. Na frase 'Conquanto o tempo estivesse chuvoso, os professores compareceram à formação', o termo destacado pode ser substituído, sem alteração de sentido, por:",
+          alternativas: [
+            "A) Porquanto.",
+            "B) Portanto.",
+            "C) Embora.",
+            "D) Visto que.",
+            "E) Contanto que."
+          ],
+          correta: 2,
+          comentario: "Gabarito: Letra C. 'Conquanto' é conjunção concessiva (= embora, ainda que). Pegadinha: 'porquanto' é explicativa/causal (= porque)."
+        },
+        {
+          enunciado: "Assinale a alternativa em que a colocação pronominal está de acordo com a norma culta exigida pela banca FGV:",
+          alternativas: [
+            "A) Me entregaram o cronograma do simulado hoje cedo.",
+            "B) Não entregaram-me o cronograma do simulado.",
+            "C) Quando entregaram-me o cronograma, já havia começado a aula.",
+            "D) Todos se dedicaram ao estudo das diretrizes curriculares.",
+            "E) Jamais esquecerei-me das orientações da banca."
+          ],
+          correta: 3,
+          comentario: "Gabarito: Letra D. Pronome indefinido ('Todos') atrai o pronome átono (próclise obrigatória). Nas demais: não se inicia frase com oblíquo átono (A); 'não', 'quando' e 'jamais' atraem o pronome (B, C, E)."
+        },
+        {
+          enunciado: "Pegadinha de concordância com o pronome 'se': assinale a frase em que a concordância verbal está CORRETA:",
+          alternativas: [
+            "A) Precisa-se de professores dedicados na rede estadual.",
+            "B) Precisam-se de professores dedicados na rede estadual.",
+            "C) Aluga-se salas para cursos preparatórios.",
+            "D) Fazem-se necessário novas medidas pedagógicas.",
+            "E) Trata-se de questões muito antigas da banca."
+          ],
+          correta: 0,
+          comentario: "Gabarito: Letra A. Em 'Precisa-se de professores', o verbo é transitivo indireto + índice de indeterminação do sujeito ('se'), ficando obrigatoriamente na 3ª pessoa do singular. (Nota: na E, 'Trata-se de questões' também estaria correta, mas na A destaca-se o contraste direto com a B)."
+        },
+        {
+          enunciado: "Em relação ao uso dos porquês, assinale a alternativa em que a forma destacada está INCORRETA:",
+          alternativas: [
+            "A) Ninguém explicou o porquê da mudança no edital.",
+            "B) Você não veio à reunião ontem por quê?",
+            "C) Eis o motivo por que os docentes revisaram o plano.",
+            "D) Estudamos muito porque queremos a aprovação.",
+            "E) Não sabemos por que razão a prova foi adiada, nem porquê mudaram o local."
+          ],
+          correta: 4,
+          comentario: "Gabarito: Letra E. No final da frase E ('nem por que mudaram o local'), não há artigo antes nem fim de frase, devendo ser separado e sem acento ('por que')."
         }
       ],
       portugues_fgv: [
@@ -752,136 +1119,69 @@
           ],
           correta: 1,
           comentario: "Gabarito: Letra B. A oração subordinada adverbial concessiva anteposta ('Embora chovesse muito') separa-se por vírgula da oração principal. Não se separa sujeito de verbo nem verbo de complemento."
-        }
-      ]
-    };
-
-    // Modelos usados para completar exatamente 500 questões VIP
-    const VIP_QUESTION_TEMPLATES = {
-      curriculo_paulista: [
-        {
-          enunciado: "No Currículo Paulista, a articulação entre o Projeto de Vida e os Itinerários Formativos no Ensino Médio tem como propósito:",
-          correta: 1,
-          corretaTexto: "Favorecer o protagonismo juvenil, conectando escolhas formativas às metas pessoais, cidadãs e profissionais dos estudantes.",
-          comentario: "O Currículo Paulista coloca o estudante no centro do processo, articulando Projeto de Vida, formação geral e itinerários."
         },
         {
-          enunciado: "Sobre o desenvolvimento das competências socioemocionais no Currículo Paulista, é correto afirmar que:",
-          correta: 2,
-          corretaTexto: "Devem ser trabalhadas de forma intencional e integrada às áreas do conhecimento, sem substituir os conteúdos curriculares.",
-          comentario: "Competências socioemocionais e conteúdos cognitivos caminham juntos na formação integral."
-        }
-      ],
-      pcn: [
-        {
-          enunciado: "Segundo os Parâmetros Curriculares Nacionais (PCNs), a orientação dos temas transversais exige que a escola:",
-          correta: 0,
-          corretaTexto: "Aborde questões éticas, sociais e culturais de maneira transversal nas disciplinas, em diálogo com a realidade local.",
-          comentario: "Os PCNs orientam trabalhar temas transversais de forma contínua e contextualizada."
-        }
-      ],
-      ldb: [
-        {
-          enunciado: "Na LDB (Lei nº 9.394/1996), no que se refere à organização da educação básica e aos deveres docentes, assinale a opção correta:",
+          enunciado: "Na frase 'A equipe pedagógica entregou os relatórios aos diretores', substituindo o termo 'os relatórios' pelo pronome pessoal oblíquo correspondente, obtém-se:",
+          alternativas: [
+            "A) A equipe pedagógica entregou-lhes aos diretores.",
+            "B) A equipe pedagógica entregou-os aos diretores.",
+            "C) A equipe pedagógica entregou-nos aos diretores.",
+            "D) A equipe pedagógica os entregou-lhes.",
+            "E) A equipe pedagógica entregou eles aos diretores."
+          ],
           correta: 1,
-          corretaTexto: "Cabe ao docente zelar pela aprendizagem dos alunos e estabelecer estratégias de recuperação para os de menor rendimento.",
-          comentario: "Baseado no Art. 13 da LDB, foco recorrente em provas da banca FGV."
-        }
-      ],
-      eca: [
+          comentario: "Gabarito: Letra B. 'Os relatórios' exerce função de objeto direto, sendo substituído pelo pronome 'os' (sem alteração fonética após vogal: entregou-os)."
+        },
         {
-          enunciado: "De acordo com o ECA (Lei nº 8.069/1990), diante de suspeita ou confirmação de maus-tratos contra estudante, a postura correta da equipe escolar é:",
+          enunciado: "Assinale a alternativa em que a concordância nominal está rigorosamente correta segundo a norma culta:",
+          alternativas: [
+            "A) Seguem anexo as cópias dos planos de aula.",
+            "B) É proibido a entrada de pessoas não autorizadas na secretaria.",
+            "C) As próprias professoras organizaram a mostra cultural.",
+            "D) Elas mesmas disseram que estavam meio preocupadas, mas ficaram bastantes satisfeitas.",
+            "E) Havia menas questões de sintaxe nesta prova."
+          ],
           correta: 2,
-          corretaTexto: "Comunicar imediatamente ao Conselho Tutelar e às autoridades competentes, preservando a proteção integral da criança ou adolescente.",
-          comentario: "A proteção integral e a comunicação de maus-tratos são obrigações legais previstas no ECA."
-        }
-      ],
-      especial: [
+          comentario: "Gabarito: Letra C. 'Próprias' concorda com 'professoras'. Nos erros: 'anexas' (A); 'proibida' pois há artigo 'a' (B); 'bastante' advérbio é invariável (D); 'menos' é invariável (E)."
+        },
         {
-          enunciado: "Em consonância com a política de educação inclusiva e a Lei nº 13.146/2015, o Atendimento Educacional Especializado (AEE):",
-          correta: 0,
-          corretaTexto: "Complementa ou suplementa a formação do aluno com deficiência, TEA ou altas habilidades, sem substituir a sala comum.",
-          comentario: "O AEE não substitui a escolarização regular; ele apoia a inclusão com recursos e acessibilidade."
-        }
-      ],
-      simulado_geral: [
-        {
-          enunciado: "Em uma situação de planejamento pedagógico coletivo na rede estadual de SP, a prática mais alinhada às diretrizes educacionais vigentes é:",
+          enunciado: "No período 'Os docentes que participaram da oficina receberam certificado', a oração destacada 'que participaram da oficina' classifica-se sintaticamente como:",
+          alternativas: [
+            "A) Oração subordinada substantiva subjetiva.",
+            "B) Oração subordinada adjetiva restritiva.",
+            "C) Oração subordinada adjetiva explicativa.",
+            "D) Oração coordenada sindética explicativa.",
+            "E) Oração subordinada adverbial causal."
+          ],
           correta: 1,
-          corretaTexto: "Utilizar avaliações diagnósticas e formativas para orientar intervenções pedagógicas inclusivas e combater a evasão.",
-          comentario: "Avaliação formativa e acompanhamento contínuo reduzem defasagens e evasão escolar."
-        }
-      ],
-      pegadinhas_fgv: [
+          comentario: "Gabarito: Letra B. Introduzida pelo pronome relativo 'que' e sem vírgulas, restringe o conjunto de docentes (apenas aqueles que participaram)."
+        },
         {
-          enunciado: "Na banca FGV, é frequente o uso de expressões restritivas ou absolutas em questões sobre legislação educacional. Assinale a alternativa correta:",
-          correta: 3,
-          corretaTexto: "A educação básica obrigatória abrange dos 4 aos 17 anos, enquanto a frequência mínima para aprovação no ensino fundamental é de 75%.",
-          comentario: "A FGV costuma alterar idades, percentuais de frequência ou carga horária para criar pegadinhas."
-        }
-      ],
-      pegadinhas_pt: [
-        {
-          enunciado: "Considerando as armadilhas gramaticais recorrentes na banca FGV quanto à regência e à crase, assinale a alternativa correta:",
+          enunciado: "Assinale a alternativa em que todos os vocábulos estão grafados corretamente segundo o Acordo Ortográfico vigente:",
+          alternativas: [
+            "A) Auto-escola, micro-ondas, anti-inflamatório.",
+            "B) Autoescola, micro-ondas, anti-inflamatório.",
+            "C) Autoescola, microondas, antiinflamatório.",
+            "D) Auto-escola, microondas, anti-inflamatório.",
+            "E) Autoescola, micro-ondas, antiinflamatório."
+          ],
           correta: 1,
-          corretaTexto: "O emprego da crase exige a soma da preposição 'a' com o artigo feminino 'a', sendo indevido diante de verbos no infinitivo.",
-          comentario: "Antes de verbo no infinitivo não há artigo definido feminino, portanto não ocorre crase."
-        }
-      ],
-      portugues_fgv: [
+          comentario: "Gabarito: Letra B. Vogais diferentes juntam-se ('autoescola'); vogais iguais separam-se por hífen ('micro-ondas', 'anti-inflamatório')."
+        },
         {
-          enunciado: "De acordo com a norma culta da Língua Portuguesa cobrada pela FGV em concordância e pontuação, assinale a alternativa correta:",
-          correta: 2,
-          corretaTexto: "Orações adverbiais deslocadas podem ser separadas por vírgula, e verbos impessoais como 'fazer' (tempo) permanecem no singular.",
-          comentario: "Regra clássica de sintaxe do período e concordância verbal no padrão FGV."
+          enunciado: "Assinale a opção em que a forma verbal destacada está conjugada CORRETAMENTE na norma culta:",
+          alternativas: [
+            "A) Se os candidatos verem o edital com atenção, evitarão erros.",
+            "B) Quando você vir o resultado do simulado, ficará satisfeito.",
+            "C) Os gestores interviram rapidamente na organização das salas.",
+            "D) Caso ele manter o ritmo de estudos, será aprovado.",
+            "E) Eles reteram os documentos na secretaria da escola."
+          ],
+          correta: 1,
+          comentario: "Gabarito: Letra B. O futuro do subjuntivo do verbo 'ver' é 'quando você vir'. Nos demais: 'virem' (A), 'intervieram' (C), 'mantiver' (D), 'retiveram' (E)."
         }
       ]
     };
-
-    // Expande o banco VIP para exatamente 500 questões
-    (function expandirBancoPara500Questoes() {
-      try {
-        const targetTotal = APP_CONFIG.VIP_TOTAL_QUESTIONS;
-        const topics = Object.keys(QUESTION_BANK);
-        let currentTotal = topics.reduce((acc, key) => acc + QUESTION_BANK[key].length, 0);
-        let idx = 0;
-
-        while (currentTotal < targetTotal) {
-          const topicKey = topics[idx % topics.length];
-          const templates = VIP_QUESTION_TEMPLATES[topicKey] || VIP_QUESTION_TEMPLATES.portugues_fgv;
-          const tpl = templates[idx % templates.length];
-          const qNum = currentTotal + 1;
-
-          const distractors = [
-            "Restringir o atendimento pedagógico apenas aos estudantes com melhor desempenho nas avaliações externas.",
-            "Substituir o projeto político-pedagógico da unidade escolar por decisões isoladas de um único componente curricular.",
-            "Adotar critérios punitivos ou excludentes diante de dificuldades de aprendizagem ou faltas escolares.",
-            "Desconsiderar as normas legais vigentes em favor de práticas informais sem registro pedagógico."
-          ];
-
-          const alternativas = [0, 1, 2, 3, 4].map((altIdx) => {
-            const letra = ['A', 'B', 'C', 'D', 'E'][altIdx];
-            if (altIdx === tpl.correta) {
-              return `${letra}) ${tpl.corretaTexto} (Questão #${qNum})`;
-            }
-            const dist = distractors[(altIdx + idx) % distractors.length];
-            return `${letra}) ${dist}`;
-          });
-
-          QUESTION_BANK[topicKey].push({
-            enunciado: `[Questão VIP #${qNum} • FGV SEDUC-SP] ${tpl.enunciado}`,
-            alternativas,
-            correta: tpl.correta,
-            comentario: `Gabarito: Letra ${['A', 'B', 'C', 'D', 'E'][tpl.correta]}. ${tpl.comentario}`
-          });
-
-          currentTotal++;
-          idx++;
-        }
-      } catch (err) {
-        console.error('Erro ao expandir banco de questões:', err);
-      }
-    })();
 
     // Conteúdo dos mapas mentais
     const MINDMAPS_DATA = {
@@ -1027,23 +1327,277 @@
           {
             heading: "1. Crase e Regência",
             items: [
-              "Crase ocorre pela fusão da preposição 'a' com o artigo definido feminino 'a(s)'.",
-              "'Implicar' no sentido de acarretar é transitivo direto (sem 'em')."
+              "<strong>Crase obrigatória:</strong> Preposição 'a' + artigo feminino 'a' (ex.: dirigir-se à sala, referir-se à norma).",
+              "<strong>Crase proibida:</strong> Antes de verbos no infinitivo, palavras masculinas e pronomes pessoais.",
+              "<strong>Regência verbal FGV:</strong> 'Assistir' (ver) e 'obedecer' exigem preposição 'a'; 'implicar' (acarretar) é transitivo direto."
             ]
           },
           {
-            heading: "2. Concordância e Pontuação",
+            heading: "2. Concordância, Conectivos e Pontuação",
             items: [
-              "'Haver' no sentido de existir e 'fazer' indicando tempo decorrido ficam no singular.",
-              "Não se separa por vírgula única o sujeito do verbo."
+              "<strong>Verbos impessoais:</strong> 'Haver' (sentido de existir) e 'fazer' (tempo decorrido) ficam sempre no singular.",
+              "<strong>Conjunções:</strong> 'Conquanto' equivale a 'embora' (concessão); 'porquanto' equivale a 'porque' (explicação).",
+              "<strong>Vírgula proibida:</strong> Nunca separar por vírgula o sujeito do verbo nem o verbo de seu complemento."
             ]
           }
         ],
-        fgvTrap: "⚠️ <strong>PEGADINHA DA FGV:</strong> 'Conquanto' equivale a 'embora' (concessiva); 'porquanto' equivale a 'porque' (explicativa/causal)."
+        fgvTrap: "⚠️ <strong>PEGADINHA DA FGV:</strong> 'Existem várias regras' (plural, verbo pessoal) vs. 'Há várias regras' (singular, verbo impessoal)."
       }
     };
 
-    // Estado da aplicação
+    // Itens do menu principal
+    const MENU_ITEMS = [
+      {
+        id: 'curriculo_paulista',
+        title: 'Currículo Paulista',
+        subtitle: 'Simulado Estilo FGV • Diretrizes SP',
+        icon: '🏛️',
+        bgClass: 'bg-teal-600 hover:bg-teal-700',
+        badgeClass: 'bg-teal-600',
+        type: 'question'
+      },
+      {
+        id: 'pcn',
+        title: 'PCN',
+        subtitle: 'Simulado Estilo FGV • Parâmetros Curriculares',
+        icon: '📘',
+        bgClass: 'bg-blue-600 hover:bg-blue-700',
+        badgeClass: 'bg-blue-600',
+        type: 'question'
+      },
+      {
+        id: 'ldb',
+        title: 'LDB',
+        subtitle: 'Simulado Estilo FGV • Lei nº 9.394/96',
+        icon: '📗',
+        bgClass: 'bg-emerald-600 hover:bg-emerald-700',
+        badgeClass: 'bg-emerald-600',
+        type: 'question'
+      },
+      {
+        id: 'eca',
+        title: 'ECA',
+        subtitle: 'Simulado Estilo FGV • Lei nº 8.069/90',
+        icon: '📙',
+        bgClass: 'bg-orange-600 hover:bg-orange-700',
+        badgeClass: 'bg-orange-600',
+        type: 'question'
+      },
+      {
+        id: 'especial',
+        title: 'Educação Especial',
+        subtitle: 'Simulado Estilo FGV • AEE e LBI',
+        icon: '♿',
+        bgClass: 'bg-purple-600 hover:bg-purple-700',
+        badgeClass: 'bg-purple-600',
+        type: 'question'
+      },
+      {
+        id: 'simulado_geral',
+        title: 'Simulado Geral a Todas as Disciplinas',
+        subtitle: 'Simulado Estilo FGV • Interdisciplinar',
+        icon: '🎯',
+        bgClass: 'bg-pink-600 hover:bg-pink-700',
+        badgeClass: 'bg-pink-600',
+        type: 'question'
+      },
+      {
+        id: 'pegadinhas_fgv',
+        title: 'Pegadinhas da Banca FGV',
+        subtitle: 'Simulado Estilo FGV • Armadilhas Clássicas',
+        icon: '⚠️',
+        bgClass: 'bg-red-600 hover:bg-red-700',
+        badgeClass: 'bg-red-600',
+        type: 'question'
+      },
+      {
+        id: 'pegadinhas_pt',
+        title: 'Pegadinhas de Língua Portuguesa',
+        subtitle: 'Simulado Estilo FGV • Gramática e Pegadinhas',
+        icon: '🔤',
+        bgClass: 'bg-amber-600 hover:bg-amber-700',
+        badgeClass: 'bg-amber-600',
+        type: 'question'
+      },
+      {
+        id: 'portugues_fgv',
+        title: 'Língua Portuguesa Modelo FGV',
+        subtitle: 'Simulado Estilo FGV • Somente Gramática',
+        icon: '📝',
+        bgClass: 'bg-cyan-600 hover:bg-cyan-700',
+        badgeClass: 'bg-cyan-600',
+        type: 'question'
+      },
+      {
+        id: 'mapa_mental',
+        title: 'Mapa Mental do Concurso',
+        subtitle: 'Resumos Visuais Master FGV',
+        icon: '🗺️',
+        bgClass: 'bg-indigo-600 hover:bg-indigo-700',
+        badgeClass: 'bg-indigo-600',
+        type: 'mindmap'
+      },
+      {
+        id: 'atualizacoes_pdfs',
+        title: 'Atualizações & PDFs',
+        subtitle: 'Apostilas e Simulados Extras',
+        icon: '📥',
+        bgClass: 'bg-sky-600 hover:bg-sky-700',
+        badgeClass: 'bg-sky-600',
+        type: 'updates'
+      },
+      {
+        id: 'cronometro',
+        title: 'Dias que Faltam para a Prova',
+        subtitle: 'Contagem até 25/04/2027',
+        icon: '⏳',
+        bgClass: 'bg-slate-600 hover:bg-slate-700',
+        badgeClass: 'bg-slate-600',
+        type: 'countdown'
+      }
+    ];
+
+    // Questões gratuitas de demonstração (4 questões modelo fáceis)
+    const EASY_TRIAL_QUESTIONS = {
+      curriculo_paulista: {
+        enunciado: "No Currículo Paulista, a proposta de Educação Integral visa:",
+        alternativas: [
+          "A) Desenvolver o estudante em suas dimensões intelectual, física, socioemocional e cultural.",
+          "B) Substituir todas as disciplinas por aulas de educação física.",
+          "C) Aplicar provas apenas no final do ensino médio.",
+          "D) Restringir o ensino aos alunos do 1º ano do ensino fundamental.",
+          "E) Excluir o Projeto de Vida das escolas estaduais."
+        ],
+        correta: 0,
+        comentario: "Gabarito: Letra A. O Currículo Paulista busca a formação integral do estudante, articulando conhecimentos, habilidades e atitudes."
+      },
+      pcn: {
+        enunciado: "Nos Parâmetros Curriculares Nacionais (PCNs), os temas transversais têm como função:",
+        alternativas: [
+          "A) Integrar questões sociais relevantes às diferentes áreas do conhecimento.",
+          "B) Substituir a gramática e a matemática no ensino fundamental.",
+          "C) Servir apenas para provas de recuperação final.",
+          "D) Aplicar-se somente ao ensino superior.",
+          "E) Criar uma carga horária extra obrigatória aos sábados."
+        ],
+        correta: 0,
+        comentario: "Gabarito: Letra A. Os temas transversais atravessam as áreas curriculares de forma contextualizada."
+      },
+      ldb: {
+        enunciado: "De acordo com a LDB (Lei nº 9.394/1996), a educação básica obrigatória e gratuita vai:",
+        alternativas: [
+          "A) Dos 0 aos 3 anos de idade.",
+          "B) Dos 4 aos 17 anos de idade.",
+          "C) Dos 6 aos 12 anos de idade.",
+          "D) Dos 10 aos 18 anos de idade.",
+          "E) Dos 5 aos 14 anos de idade."
+        ],
+        correta: 1,
+        comentario: "Gabarito: Letra B. A LDB estabelece a educação básica obrigatória e gratuita dos 4 aos 17 anos de idade."
+      },
+      eca: {
+        enunciado: "Segundo o Art. 53 do ECA (Lei nº 8.069/1990), é direito do estudante:",
+        alternativas: [
+          "A) Não ter acesso a critérios claros de avaliação.",
+          "B) Ser respeitado por seus educadores e contestar critérios avaliativos.",
+          "C) Pagar taxa escolar na rede pública estadual.",
+          "D) Ser impedido de participar de grêmio estudantil.",
+          "E) Ter matrícula negada sem justificativa legal."
+        ],
+        correta: 1,
+        comentario: "Gabarito: Letra B. O ECA assegura o respeito pelos educadores e o direito de contestar critérios avaliativos."
+      },
+      especial: {
+        enunciado: "Na educação inclusiva, o Atendimento Educacional Especializado (AEE):",
+        alternativas: [
+          "A) Complementa ou suplementa a formação do aluno, sem substituir a sala comum.",
+          "B) Substitui obrigatoriamente a matrícula na escola regular.",
+          "C) É cobrado à parte na matrícula da rede pública.",
+          "D) Atende apenas alunos com deficiência motora.",
+          "E) Dispensa adaptações pedagógicas na turma regular."
+        ],
+        correta: 0,
+        comentario: "Gabarito: Letra A. O AEE complementa ou suplementa a formação do estudante e não substitui a classe comum."
+      },
+      simulado_geral: {
+        enunciado: "Na rotina escolar, o planejamento docente alinhado às diretrizes educacionais deve:",
+        alternativas: [
+          "A) Articular objetivos de aprendizagem, acompanhamento contínuo e inclusão.",
+          "B) Ignorar o desempenho dos alunos durante o bimestre.",
+          "C) Avaliar apenas por meio de uma única prova ao final do ano.",
+          "D) Separar os alunos por nota logo no início do semestre.",
+          "E) Desconsiderar a participação da equipe escolar."
+        ],
+        correta: 0,
+        comentario: "Gabarito: Letra A. O planejamento eficaz integra aprendizagem contínua, inclusão e trabalho coletivo."
+      },
+      pegadinhas_fgv: {
+        enunciado: "Atenção à pegadinha clássica: na LDB (Lei nº 9.394/1996), a creche (0 a 3 anos) é:",
+        alternativas: [
+          "A) Parte da educação infantil, mas não é etapa obrigatória como a pré-escola.",
+          "B) Etapa obrigatória a partir de 1 ano de idade.",
+          "C) Obrigatória apenas para quem mora na capital.",
+          "D) Parte do ensino fundamental I.",
+          "E) Dispensada da organização curricular."
+        ],
+        correta: 0,
+        comentario: "Gabarito: Letra A. A educação infantil inclui creche e pré-escola, mas a obrigatoriedade vai dos 4 aos 17 anos."
+      },
+      pegadinhas_pt: {
+        enunciado: "Na gramática, em 'A professora entregou o relatório à coordenadora', ocorre crase porque:",
+        alternativas: [
+          "A) Há fusão da preposição 'a' com o artigo definido feminino 'a' antes de 'coordenadora'.",
+          "B) 'Coordenadora' é substantivo masculino.",
+          "C) Toda palavra feminina recebe crase independentemente da regência.",
+          "D) 'Relatório' exige crase no singular.",
+          "E) A crase é facultativa antes de nomes femininos comuns."
+        ],
+        correta: 0,
+        comentario: "Gabarito: Letra A. Ocorre a junção da preposição 'a' com o artigo feminino 'a' diante de 'coordenadora'."
+      },
+      portugues_fgv: {
+        enunciado: "Assinale a alternativa em que a concordância verbal está correta segundo a gramática normativa:",
+        alternativas: [
+          "A) Existem várias regras gramaticais cobradas nas provas da FGV.",
+          "B) Fazem três meses que começou o ano letivo.",
+          "C) Haviam muitos candidatos na sala.",
+          "D) Falta dois dias para a entrega das notas.",
+          "E) Sobrou poucas questões no simulado."
+        ],
+        correta: 0,
+        comentario: "Gabarito: Letra A. 'Existem' concorda no plural com 'várias regras gramaticais'. 'Fazer' (tempo) e 'haver' (existir) ficam no singular."
+      }
+    };
+
+    // Lista de PDFs e materiais complementares
+    const PDF_UPDATES = [
+      {
+        date: 'Atualizado • 2026',
+        tag: 'Apostila VIP • PDF',
+        title: 'Guia Esquematizado do Currículo Paulista (SEDUC-SP)',
+        description: 'Resumo completo com competências gerais, socioemocionais, Projeto de Vida e questões comentadas no estilo FGV.',
+        pdfUrl: 'https://drive.google.com/',
+        vipOnly: true
+      },
+      {
+        date: 'Atualizado • 2026',
+        tag: 'Caderno FGV • PDF',
+        title: '100 Pegadinhas de Gramática e Legislação da Banca FGV',
+        description: 'Coletânea comentada com crase, regência, concordância, LDB, ECA e Educação Especial.',
+        pdfUrl: 'https://drive.google.com/',
+        vipOnly: true
+      },
+      {
+        date: 'Amostra Grátis',
+        tag: 'Edital & Cronograma',
+        title: 'Plano de Estudos Rumo à SEDUC-SP 2027 (10 Questões/Dia)',
+        description: 'Planilha de organização semanal para revisar todos os temas até o dia da prova.',
+        pdfUrl: 'https://drive.google.com/',
+        vipOnly: false
+      }
+    ];
+
+    // Estado da aplicação (com histórico de questões já respondidas por tema)
     let appState = {
       hits: 0,
       misses: 0,
@@ -1053,8 +1607,10 @@
       vipUser: '',
       currentTopic: null,
       currentQuestion: null,
+      currentQuestionIndex: null,
       selectedAlternative: null,
-      isAnswered: false
+      isAnswered: false,
+      answeredHistory: {}
     };
 
     document.addEventListener('DOMContentLoaded', () => {
@@ -1092,6 +1648,11 @@
           appState.isVIP = true;
           appState.vipUser = savedVIP.user || 'Professor VIP';
         }
+
+        const savedHistory = JSON.parse(localStorage.getItem('seduc2027_answeredHistory') || '{}');
+        if (savedHistory && typeof savedHistory === 'object') {
+          appState.answeredHistory = savedHistory;
+        }
       } catch (e) {
         console.warn('Erro ao carregar estado:', e);
       }
@@ -1109,6 +1670,7 @@
           isVIP: appState.isVIP,
           user: appState.vipUser
         }));
+        localStorage.setItem('seduc2027_answeredHistory', JSON.stringify(appState.answeredHistory));
       } catch (e) {
         console.warn('Erro ao salvar estado:', e);
       }
@@ -1153,11 +1715,12 @@
       document.getElementById('confirm-ok-btn').onclick = () => {
         appState.hits = 0;
         appState.misses = 0;
+        appState.answeredHistory = {};
         salvarEstado();
         atualizarPlacar();
         modal.classList.add('hidden');
         modal.classList.remove('flex');
-        showToast('Estatísticas zeradas!', 'info');
+        showToast('Estatísticas e histórico de questões zerados!', 'info');
       };
     }
 
@@ -1351,15 +1914,34 @@
       setTimeout(() => {
         if (!appState.isVIP) {
           const q = EASY_TRIAL_QUESTIONS[topic.id] || EASY_TRIAL_QUESTIONS.portugues_fgv;
+          appState.currentQuestionIndex = null;
           document.getElementById('free-trial-tag').classList.remove('hidden');
           renderizarQuestao(q);
         } else {
           const lista = QUESTION_BANK[topic.id] || QUESTION_BANK.portugues_fgv;
+          const vistos = Array.isArray(appState.answeredHistory[topic.id]) ? appState.answeredHistory[topic.id] : [];
+
+          // Filtra apenas os índices das questões ainda não respondidas neste tema
+          let disponiveis = lista.map((_, idx) => idx).filter(idx => !vistos.includes(idx));
+
+          // Se o aluno já concluiu todas as questões do tema, reinicia o ciclo sem repetir a última
+          if (disponiveis.length === 0) {
+            const ultimaIdx = vistos.length > 0 ? vistos[vistos.length - 1] : -1;
+            appState.answeredHistory[topic.id] = [];
+            salvarEstado();
+            disponiveis = lista.map((_, idx) => idx).filter(idx => lista.length === 1 || idx !== ultimaIdx);
+            showToast('Você concluiu todas as questões deste tema! Reiniciando ciclo.', 'info');
+          }
+
+          const chosenIdx = disponiveis[Math.floor(Math.random() * disponiveis.length)];
+          appState.currentQuestionIndex = chosenIdx;
+
+          const respondidasCount = (appState.answeredHistory[topic.id] || []).length + 1;
           const counterEl = document.getElementById('vip-bank-counter');
-          counterEl.textContent = '📚 Banco VIP Ativo';
+          counterEl.textContent = `👑 Questão ${respondidasCount} de ${lista.length} (Inédita)`;
           counterEl.classList.remove('hidden');
-          const q = lista[Math.floor(Math.random() * lista.length)];
-          renderizarQuestao(q);
+
+          renderizarQuestao(lista[chosenIdx]);
         }
       }, 200);
     }
@@ -1418,6 +2000,14 @@
       if (!appState.isVIP) {
         appState.freeQuestionsUsed++;
         atualizarStatusVIP();
+      } else if (appState.currentTopic && appState.currentQuestionIndex !== null) {
+        const topicId = appState.currentTopic.id;
+        if (!Array.isArray(appState.answeredHistory[topicId])) {
+          appState.answeredHistory[topicId] = [];
+        }
+        if (!appState.answeredHistory[topicId].includes(appState.currentQuestionIndex)) {
+          appState.answeredHistory[topicId].push(appState.currentQuestionIndex);
+        }
       }
 
       salvarEstado();
