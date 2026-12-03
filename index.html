@@ -92,15 +92,15 @@
           </span>
           <div>
             <h4 class="font-display font-bold text-base text-slate-900 mt-1">Acesso até 25/04/2027</h4>
-            <p class="text-xs text-slate-500 mt-0.5">500 questões VIP + PDFs exclusivos</p>
+            <p class="text-xs text-slate-500 mt-0.5">Questões VIP + PDFs exclusivos</p>
             <div class="my-3">
-              <span class="font-display font-extrabold text-2xl text-indigo-700">R$ 47,00</span>
+              <span class="font-display font-extrabold text-2xl text-indigo-700">R$ 47,90</span>
               <span class="text-xs text-slate-600 font-medium block">pagamento único via Kiwify</span>
             </div>
           </div>
-          <a id="link-kiwify-47" href="https://pay.kiwify.com.br/SEU_LINK_AQUI_47" target="_blank" rel="noopener noreferrer"
+          <a id="link-kiwify-47" href="https://pay.kiwify.com.br/Vt7jzKr" target="_blank" rel="noopener noreferrer"
             class="w-full py-2.5 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs sm:text-sm text-center shadow-sm transition block">
-            Comprar R$ 47,00 →
+            Comprar R$ 47,90 →
           </a>
         </div>
 
@@ -251,10 +251,10 @@
             <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Banca FGV • Simulado SEDUC-SP 2027</span>
             <div class="flex items-center gap-2">
               <span id="vip-bank-counter" class="hidden text-[11px] font-bold bg-indigo-100 text-indigo-800 px-2.5 py-0.5 rounded-full">
-                📚 Banco VIP: 500 questões
+                📚 Banco VIP Ativo
               </span>
               <span id="free-trial-tag" class="hidden text-[11px] font-bold bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full">
-                🎁 Simulado Gratuito (Nível Fácil)
+                🎁 Simulado Gratuito
               </span>
             </div>
           </div>
@@ -439,7 +439,7 @@
         'APROVADO2027',
         'VIPFGV2027'
       ],
-      KIWIFY_LINK_47: 'https://pay.kiwify.com.br/SEU_LINK_AQUI_47',
+      KIWIFY_LINK_47: 'https://pay.kiwify.com.br/Vt7jzKr',
       KIWIFY_LINK_19_90: 'https://pay.kiwify.com.br/SEU_LINK_AQUI_19_90'
     };
 
@@ -1188,10 +1188,10 @@
 
       if (isBlocked) {
         title.textContent = 'Seus 4 Simulados Gratuitos Terminaram!';
-        subtitle.innerHTML = 'Libere agora o <strong>acesso ilimitado</strong> com <strong>500 questões VIP</strong>, mapas mentais master e PDFs exclusivos até <strong>25/04/2027</strong>.';
+        subtitle.innerHTML = 'Libere agora o <strong>acesso ilimitado</strong> com questões VIP, mapas mentais master e PDFs exclusivos até <strong>25/04/2027</strong>.';
       } else {
         title.textContent = 'Desbloqueie o Simulador Completo!';
-        subtitle.innerHTML = 'Garanta acesso a <strong>500 questões VIP</strong>, Currículo Paulista, Simulado Geral, Gramática FGV, Mapas Mentais e PDFs.';
+        subtitle.innerHTML = 'Garanta acesso a questões VIP, Currículo Paulista, Simulado Geral, Gramática FGV, Mapas Mentais e PDFs.';
       }
 
       modal.classList.remove('hidden');
@@ -1355,9 +1355,8 @@
           renderizarQuestao(q);
         } else {
           const lista = QUESTION_BANK[topic.id] || QUESTION_BANK.portugues_fgv;
-          const totalBanco = Object.values(QUESTION_BANK).reduce((acc, arr) => acc + arr.length, 0);
           const counterEl = document.getElementById('vip-bank-counter');
-          counterEl.textContent = `📚 Banco VIP: ${totalBanco} questões disponíveis`;
+          counterEl.textContent = '📚 Banco VIP Ativo';
           counterEl.classList.remove('hidden');
           const q = lista[Math.floor(Math.random() * lista.length)];
           renderizarQuestao(q);
